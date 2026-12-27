@@ -29,9 +29,10 @@
 <a class="skip" href="#main">דילוג לתוכן</a>
 <header class="top">
   <a class="name" href="index.html" aria-label="יורי, לדף הבית" translate="no">יורי</a>
-  <nav aria-label="בעמוד הזה"><ul><li><a href="index.html#problem">הבעיה</a></li><li><a href="index.html#what">מה זה יורי</a></li><li><a href="index.html#how">איך זה עובד</a></li><li><a href="index.html#data">המידע של הלקוחות</a></li><li><a href="index.html#questions">שאלות</a></li></ul></nav>
+  <nav aria-label="תפריט ראשי"><ul><li><a href="index.html#what">מה זה יורי</a></li><li><a href="index.html#countries">אזרחויות</a></li><li><a href="index.html#how">איך זה עובד</a></li><li><a href="anonymization.html">אנונימיזציה</a></li><li><a href="team.html">הצוות</a></li><li><a href="blog/index.html">בלוג</a></li></ul></nav>
   <a class="lang" href="../accessibility.html" lang="en" hreflang="en">English</a>
-  <a class="btn go" href="index.html#demo">לתיאום הדגמה</a>
+  <a class="btn go" href="index.html#demo" data-book>לתיאום הדגמה</a>
+  <details class="menu"><summary>תפריט</summary><nav aria-label="תפריט ראשי"><ul><li><a href="index.html#what">מה זה יורי</a></li><li><a href="index.html#countries">אזרחויות</a></li><li><a href="index.html#how">איך זה עובד</a></li><li><a href="anonymization.html">אנונימיזציה</a></li><li><a href="team.html">הצוות</a></li><li><a href="blog/index.html">בלוג</a></li></ul></nav></details>
 </header>
 <main id="main">
 <article class="text">
@@ -39,7 +40,7 @@
 <p>עודכן לאחרונה ב-27 בדצמבר 2026.</p>
 <p>המטרה שלנו היא שהאתר יעמוד בהנחיות הנגישות <bdi>WCAG 2.2</bdi> ברמת <bdi>AA</bdi>.</p>
 <h2>מה עשינו</h2>
-<ul><li>אפשר להשתמש בכל העמודים ובכל ההדגמות בעזרת מקלדת בלבד.</li><li>גם בלי <bdi>JavaScript</bdi> אפשר לקרוא את הטקסט, אבל ההדגמות לא פועלות.</li><li>אפשר להגדיל את הטקסט עד 200% בלי לאבד תוכן.</li><li>לאיור המוח שבדף הבית יש תיאור מילולי, והקטעים המסומנים בו כתובים גם לידו.</li><li>כשהמכשיר מוגדר להפחתת תנועה, האנימציות באתר כבויות.</li></ul>
+<ul><li>אפשר להשתמש בכל העמודים ובכל ההדגמות בעזרת מקלדת בלבד.</li><li>גם בלי <bdi>JavaScript</bdi> אפשר לקרוא את הטקסט, אבל ההדגמות לא פועלות.</li><li>מה שמוצג באיורים שבבלוג כתוב גם בטקסט שלידם.</li><li>אפשר להגדיל את הטקסט עד 200% בלי לאבד תוכן.</li><li>לאיור המוח שבדף הבית יש תיאור מילולי, והקטעים המסומנים בו כתובים גם לידו.</li><li>כשהמכשיר מוגדר להפחתת תנועה, האנימציות באתר כבויות.</li></ul>
 <h2>מה עדיין חסר</h2>
 <ul><li>בדקנו את העמודים בכלים אוטומטיים ובמקלדת. אנשים שמשתמשים בקורא מסך עדיין לא בדקו אותם.</li></ul>
 <h2>נתקלתם בבעיה?</h2>
@@ -48,7 +49,24 @@
 </main>
 <footer class="foot">
   <p>כל התיקים באתר הזה בדויים.</p>
-  <ul><li><a href="data.html">המידע של הלקוחות</a></li><li><a href="privacy.html">פרטיות</a></li><li><a href="accessibility.html" aria-current=page>הצהרת נגישות</a></li><li><a href="imprint.html">פרטי המפעיל</a></li></ul>
+  <ul><li><a href="data.html">המידע של הלקוחות</a></li><li><a href="privacy.html">פרטיות</a></li><li><a href="accessibility.html" aria-current="page">הצהרת נגישות</a></li><li><a href="imprint.html">פרטי המפעיל</a></li></ul>
 </footer>
+<dialog class="form" id="form" aria-labelledby="form-h" data-mail="{&quot;to&quot;: &quot;dan@danzlotnikov.com&quot;, &quot;subject&quot;: &quot;יורי: הדגמה של 30 דקות&quot;, &quot;hello&quot;: &quot;שלום דן,\n\nאשמח לתאם הדגמה של יורי (30 דקות).&quot;, &quot;labels&quot;: [&quot;שם&quot;, &quot;אימייל&quot;, &quot;טלפון&quot;, &quot;משרד&quot;]}">
+  <button type="button" class="x" data-close aria-label="סגירה">&times;</button>
+  <form novalidate>
+    <h2 id="form-h">לתיאום הדגמה</h2>
+    <p>30 דקות עם דן זלוטניקוב, על תיק של משפחה בדויה. השאירו שם ואימייל, ונתאם מועד.</p>
+    <p class="field"><label for="f-name">שם</label><input id="f-name" name="name" autocomplete="name" required aria-describedby="e-name"><span class="err" id="e-name" data-say="נא לכתוב שם."></span></p>
+    <p class="field"><label for="f-mail">אימייל</label><input id="f-mail" name="email" type="email" inputmode="email" autocomplete="email" dir="ltr" required aria-describedby="e-mail"><span class="err" id="e-mail" data-say="נא לכתוב כתובת אימייל מלאה, למשל name@office.com."></span></p>
+    <p class="field"><label for="f-phone">טלפון <small>לא חובה</small></label><input id="f-phone" name="phone" type="tel" autocomplete="tel" dir="ltr"></p>
+    <p class="field"><label for="f-office">משרד עורכי דין או חברה <small>לא חובה</small></label><input id="f-office" name="office" autocomplete="organization"></p>
+    <button class="btn go" data-send="שליחה">המשך</button>
+    <p class="small"><span data-how>תוכנת האימייל שלכם תיפתח עם הודעה מוכנה.</span> נא לא לשלוח מסמכים של לקוחות. <a href="privacy.html">פרטיות</a></p>
+  </form>
+  <div class="sent" data-when="mail" hidden><h2 tabindex="-1">נשאר רק ללחוץ על שליחה</h2><p>ההודעה מוכנה בתוכנת האימייל שלכם. היא תצא רק אחרי שתלחצו שם על שליחה.</p><p class="letter" dir="auto"></p><p>לא נפתח כלום? העתיקו את ההודעה ושלחו אותה אל <a href="mailto:dan@danzlotnikov.com"><bdi>dan@danzlotnikov.com</bdi></a></p><p><button type="button" class="btn quiet" data-copy-letter data-done="ההודעה הועתקה.">העתקת ההודעה</button> <span role="status"></span></p></div>
+  <div class="sent" data-when="ok" hidden><h2 tabindex="-1">תודה</h2><p>קיבלנו את הפרטים ונכתוב לכם.</p></div>
+  <div class="sent" data-when="bad" hidden><h2 tabindex="-1">השליחה לא הצליחה</h2><p>אפשר לשלוח לנו את ההודעה הזאת באימייל: <a href="mailto:dan@danzlotnikov.com"><bdi>dan@danzlotnikov.com</bdi></a></p><p class="letter" dir="auto"></p><p><button type="button" class="btn quiet" data-copy-letter data-done="ההודעה הועתקה.">העתקת ההודעה</button> <span role="status"></span></p></div>
+</dialog>
+<script src="../script.js" defer></script>
 </body>
 </html>

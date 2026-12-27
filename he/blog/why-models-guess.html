@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>למה מודל מעדיף לנחש · יורי</title>
+<meta name="description" content="כשנותנים נקודות רק על תשובות נכונות, ניחוש תמיד עדיף על ״אני לא יודע״. מודלי שפה מאומנים ונבחנים במבחנים כאלה.">
+<link rel="alternate" hreflang="en" href="https://nadav-alali.github.io/JURI-preview/blog/why-models-guess.html">
+<link rel="alternate" hreflang="he" href="https://nadav-alali.github.io/JURI-preview/he/blog/why-models-guess.html">
+<link rel="alternate" hreflang="x-default" href="https://nadav-alali.github.io/JURI-preview/blog/why-models-guess.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Juri">
+<meta property="og:title" content="למה מודל מעדיף לנחש · יורי">
+<meta property="og:description" content="כשנותנים נקודות רק על תשובות נכונות, ניחוש תמיד עדיף על ״אני לא יודע״. מודלי שפה מאומנים ונבחנים במבחנים כאלה.">
+<meta property="og:url" content="https://nadav-alali.github.io/JURI-preview/he/blog/why-models-guess.html">
+<meta property="og:image" content="https://nadav-alali.github.io/JURI-preview/img/share-he.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="he_IL">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../../fonts/suez-one-hebrew-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../fonts/rubik-hebrew-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../styles.css">
+<link rel="stylesheet" href="../../pages.css">
+</head>
+<body class="more">
+<a class="skip" href="#main">דילוג לתוכן</a>
+<header class="top">
+  <a class="name" href="../index.html" aria-label="יורי, לדף הבית" translate="no">יורי</a>
+  <nav aria-label="תפריט ראשי"><ul><li><a href="../index.html#what">מה זה יורי</a></li><li><a href="../index.html#countries">אזרחויות</a></li><li><a href="../index.html#how">איך זה עובד</a></li><li><a href="../anonymization.html">אנונימיזציה</a></li><li><a href="../team.html">הצוות</a></li><li><a href="../blog/index.html" aria-current="page">בלוג</a></li></ul></nav>
+  <a class="lang" href="../../blog/why-models-guess.html" lang="en" hreflang="en">English</a>
+  <a class="btn go" href="../index.html#demo" data-book>לתיאום הדגמה</a>
+  <details class="menu"><summary>תפריט</summary><nav aria-label="תפריט ראשי"><ul><li><a href="../index.html#what">מה זה יורי</a></li><li><a href="../index.html#countries">אזרחויות</a></li><li><a href="../index.html#how">איך זה עובד</a></li><li><a href="../anonymization.html">אנונימיזציה</a></li><li><a href="../team.html">הצוות</a></li><li><a href="../blog/index.html" aria-current="page">בלוג</a></li></ul></nav></details>
+</header>
+<main id="main">
+<article class="art">
+<header class="first"><div class="lead"><p class="crumb"><a href="index.html">כל המאמרים</a> <span>איך מודלים קוראים</span></p><h1>למה מודל מעדיף לנחש</h1><p>כשנותנים נקודות רק על תשובות נכונות, ניחוש תמיד עדיף על ״אני לא יודע״. מודלי שפה מאומנים ונבחנים במבחנים כאלה.</p><p class="meta"><span>צוות יורי</span> <time datetime="2026-12-27">27 בדצמבר 2026</time> <span>2 דקות קריאה</span> <span>4 מקורות</span></p></div></header>
+<div class="prose"><p>דמיינו שאלה במבחן שאתם בטוחים בתשובה עליה רק ב-10%. לענות או להשאיר ריק? קבעו כמה אתם בטוחים, ואז שנו את כללי המבחן.</p>
+</div><section class="fig exam" data-fig="exam" aria-labelledby="fig"><div><h2 id="fig">לענות, או להשאיר ריק?</h2><fieldset class="picks"><legend>כללי המבחן</legend><label class="pick"><input type="radio" name="cost" value="0" checked>סופרים רק תשובות נכונות</label><label class="pick"><input type="radio" name="cost" value="1">טעות מורידה נקודה אחת</label><label class="pick"><input type="radio" name="cost" value="3">טעות מורידה 3 נקודות</label></fieldset><label for="exam-r">כמה אתם בטוחים? <b data-p>10%</b></label><input id="exam-r" type="range" min="0" max="100" step="5" value="10"><div class="scales"><p><span>לנחש</span><b data-g>0.10</b></p><p><span>להשאיר ריק</span><b>0.00</b></p></div><p class="cap">נקודות בממוצע</p><p class="says" aria-live="polite" data-say="[&quot;כדאי לנחש.&quot;, &quot;כדאי להשאיר ריק.&quot;, &quot;אין הבדל.&quot;]">כדאי לנחש.</p><p class="note">תשובה נכונה מזכה בנקודה אחת, ותשובה ריקה ב-0.</p></div></section><div class="prose">
+<p>כשסופרים רק תשובות נכונות, ניחוש אף פעם לא מזיק. כשתשובה שגויה מורידה נקודה, מתחת ל-50% עדיף לשתוק.</p>
+<p>מאמר מ-2025, של שלושה חוקרים מ-<bdi>OpenAI</bdi> ואחד מג׳ורג׳יה טק, טוען שזו אחת הסיבות לכך שמודלי שפה ממציאים תשובות.<sup><a href="#s1">1</a></sup></p>
+<figure class="said"><blockquote>מודלי שפה הוזים משום שהאימון והמבחנים שלהם מתגמלים ניחוש יותר מהודאה באי-ודאות</blockquote><figcaption><bdi>Kalai, Nachum, Vempala, Zhang</bdi>, 2025. התרגום שלנו <sup><a href="#s1">1</a></sup></figcaption></figure>
+<h2>איך זה נראה במספרים</h2>
+<p>ב-2024 פרסמה <bdi>OpenAI</bdi> מאגר של 4,326 שאלות עובדתיות קצרות, ומיינה את התשובות לשלושה סוגים.<sup><a href="#s2">2</a></sup></p>
+<div class="scroll" tabindex="0" role="region" aria-label="טבלת תוצאות"><table><thead><tr><th scope="col">מודל</th><th scope="col">ענה נכון</th><th scope="col">נמנע</th><th scope="col">טעה</th></tr></thead><tbody><tr><th scope="row"><bdi>GPT-4o</bdi></th><td>38.2%</td><td>1.0%</td><td>60.8%</td></tr><tr><th scope="row"><bdi>Claude 3.5 Sonnet</bdi></th><td>28.9%</td><td>35.0%</td><td>36.1%</td></tr></tbody></table></div>
+<p>המודל הראשון ענה נכון על יותר שאלות. הוא גם טעה הרבה יותר, כי כמעט אף פעם לא נמנע. השאלות נבחרו משום שמודלים ממשפחת <bdi>GPT-4</bdi> טעו בהן, ולכן אלה לא שיעורי הטעות ביום-יום, וגם לא תחרות הוגנת.</p>
+<p>שנה אחר כך הציגה <bdi>OpenAI</bdi> את אותו ניגוד בין שני מודלים שלה. אחד נמנע ב-52% מהשאלות וטעה ב-26%. הישן יותר נמנע ב-1% וטעה ב-75%.<sup><a href="#s3">3</a></sup> אימון מודלים לחשיבה ארוכה לא פותר את הבעיה כשלעצמו. במחקר אחד, שני מודלים כאלה נמנעו בכ-24% פחות מהמודלים שעליהם נבנו, גם כשהיה נכון להימנע.<sup><a href="#s4">4</a></sup></p>
+<h2>מה משרד עורכי דין יכול לעשות</h2>
+<ul>
+<li>הרשו למודל לענות ״לא מופיע בתיק״. כתבו את זה בשאלה עצמה: ״אם זה לא כתוב במסמכים, ענה: לא נמצא״.</li>
+<li>בקשו את המילים המדויקות מהמסמך, וחפשו אותן שם.</li>
+<li>אל תסיקו דבר מטון בטוח. הבדיקה באותו מאגר של 4,326 שאלות הראתה שמודלים מפריזים במידת הביטחון שלהם.</li>
+</ul>
+<h2>מה יורי עושה</h2>
+<p>ליד כל עובדה יורי מציין אם היא מתועדת, אם היא מבוססת על דברי הלקוח או אם יורי עצמו הסיק אותה, והוא מפרט מה לא נמצא. תנאי משפטי שאין מסמך שתומך בו נשאר פתוח עד שעורך דין מכריע.</p>
+<h2>מה המאמר הזה לא מוכיח</h2>
+<p>המאמר על הניחושים עדיין לא עבר ביקורת עמיתים, והוא טיעון על הדרך שבה מאמנים מודלים ונותנים להם ציונים. הוא לא אומר באיזו תדירות מוצר מסוים ממציא תשובות. גם יורי משתמש במודל כזה, ולכן גם הוא עלול לטעות, ועורך דין חייב לבדוק את העבודה של יורי.</p></div>
+<section class="sources"><h2>מקורות</h2><p>פתחנו את כל המקורות ב-27 בדצמבר 2026. כולם באנגלית, והציטוטים מהם בתרגום שלנו.</p><ol><li id="s1"><a href="https://arxiv.org/abs/2509.04664" rel="noopener" lang="en" dir="ltr">Why Language Models Hallucinate</a><span lang="en" dir="ltr">Kalai, Nachum, Vempala and Zhang, preprint, 4 September 2025</span></li><li id="s2"><a href="https://arxiv.org/abs/2411.04368" rel="noopener" lang="en" dir="ltr">Measuring short-form factuality in large language models</a><span lang="en" dir="ltr">Wei et al., OpenAI, 2024</span></li><li id="s3"><a href="https://openai.com/index/why-language-models-hallucinate/" rel="noopener" lang="en" dir="ltr">Why language models hallucinate</a><span lang="en" dir="ltr">OpenAI, 5 September 2025</span></li><li id="s4"><a href="https://arxiv.org/abs/2506.09038" rel="noopener" lang="en" dir="ltr">AbstentionBench: Reasoning LLMs Fail on Unanswerable Questions</a><span lang="en" dir="ltr">Kirichenko, Ibrahim, Chaudhuri and Bell, preprint, June 2025</span></li></ol></section>
+</article>
+<section class="next"><h2>להמשך קריאה</h2><ul class="cards"><li data-cat="leaks"><a href="where-files-leak.html"><svg class="motif" viewBox="0 0 320 180" aria-hidden="true" preserveAspectRatio="xMidYMid slice"><rect x="14" y="52" width="32" height="96" rx="2" class="ln"/><rect x="56" y="52" width="32" height="96" rx="2" class="ln"/><rect x="98" y="52" width="32" height="96" rx="2" class="ln"/><rect x="140" y="52" width="32" height="96" rx="2" class="ln"/><rect x="182" y="52" width="32" height="96" rx="2" class="hot"/><rect x="224" y="52" width="32" height="96" rx="2" class="ln"/><rect x="266" y="52" width="32" height="96" rx="2" class="ln"/><path d="M182 52l-17 13v96l17-13z" class="sk"/><path d="M8 148h304" class="st"/></svg><span class="cat">דליפות מידע</span><h3>שבע דלתות שדרכן יוצא תיק של לקוח</h3><p>בתי משפט, רגולטורים והחברות עצמן תיארו את המקרים האלה.</p></a></li><li data-cat="leaks"><a href="why-a-name-is-not-enough.html"><svg class="motif" viewBox="0 0 320 180" aria-hidden="true" preserveAspectRatio="xMidYMid slice"><path class="dt" d="M20 24h0M40 24h0M60 24h0M80 24h0M100 24h0M120 24h0M140 24h0M160 24h0M180 24h0M200 24h0M220 24h0M240 24h0M260 24h0M280 24h0M300 24h0M20 44h0M40 44h0M60 44h0M80 44h0M100 44h0M120 44h0M140 44h0M160 44h0M180 44h0M200 44h0M220 44h0M240 44h0M260 44h0M280 44h0M300 44h0M20 64h0M40 64h0M60 64h0M80 64h0M100 64h0M120 64h0M140 64h0M160 64h0M180 64h0M200 64h0M220 64h0M240 64h0M260 64h0M280 64h0M300 64h0M20 84h0M40 84h0M60 84h0M80 84h0M100 84h0M120 84h0M140 84h0M160 84h0M180 84h0M220 84h0M240 84h0M260 84h0M280 84h0M300 84h0M20 104h0M40 104h0M60 104h0M80 104h0M100 104h0M120 104h0M140 104h0M160 104h0M180 104h0M200 104h0M220 104h0M240 104h0M260 104h0M280 104h0M300 104h0M20 124h0M40 124h0M60 124h0M80 124h0M100 124h0M120 124h0M140 124h0M160 124h0M180 124h0M200 124h0M220 124h0M240 124h0M260 124h0M280 124h0M300 124h0M20 144h0M40 144h0M60 144h0M80 144h0M100 144h0M120 144h0M140 144h0M160 144h0M180 144h0M200 144h0M220 144h0M240 144h0M260 144h0M280 144h0M300 144h0M20 164h0M40 164h0M60 164h0M80 164h0M100 164h0M120 164h0M140 164h0M160 164h0M180 164h0M200 164h0M220 164h0M240 164h0M260 164h0M280 164h0M300 164h0"/><circle cx="200" cy="84" r="9" class="hot"/></svg><span class="cat">דליפות מידע</span><h3>השם מוסתר, ועדיין אפשר לזהות את האדם</h3><p>שנת לידה, מקצוע ושנת עזיבה יכולים להספיק כדי להצביע על אדם אחד. מה זה אומר על הסתרת שמות בתיקים?</p></a></li></ul></section>
+<section class="call"><h2>ראו איך יורי מטפל בתיק</h2><p>בהדגמה של 30 דקות עם דן זלוטניקוב תראו איך יורי עובד על תיק של משפחה בדויה. נשמח לשאלות.</p><a class="btn go" href="../index.html#demo" data-book>לתיאום הדגמה</a></section>
+</main>
+<footer class="foot">
+  <p>כל התיקים באתר הזה בדויים.</p>
+  <ul><li><a href="../data.html">המידע של הלקוחות</a></li><li><a href="../privacy.html">פרטיות</a></li><li><a href="../accessibility.html">הצהרת נגישות</a></li><li><a href="../imprint.html">פרטי המפעיל</a></li></ul>
+</footer>
+<dialog class="form" id="form" aria-labelledby="form-h" data-mail="{&quot;to&quot;: &quot;dan@danzlotnikov.com&quot;, &quot;subject&quot;: &quot;יורי: הדגמה של 30 דקות&quot;, &quot;hello&quot;: &quot;שלום דן,\n\nאשמח לתאם הדגמה של יורי (30 דקות).&quot;, &quot;labels&quot;: [&quot;שם&quot;, &quot;אימייל&quot;, &quot;טלפון&quot;, &quot;משרד&quot;]}">
+  <button type="button" class="x" data-close aria-label="סגירה">&times;</button>
+  <form novalidate>
+    <h2 id="form-h">לתיאום הדגמה</h2>
+    <p>30 דקות עם דן זלוטניקוב, על תיק של משפחה בדויה. השאירו שם ואימייל, ונתאם מועד.</p>
+    <p class="field"><label for="f-name">שם</label><input id="f-name" name="name" autocomplete="name" required aria-describedby="e-name"><span class="err" id="e-name" data-say="נא לכתוב שם."></span></p>
+    <p class="field"><label for="f-mail">אימייל</label><input id="f-mail" name="email" type="email" inputmode="email" autocomplete="email" dir="ltr" required aria-describedby="e-mail"><span class="err" id="e-mail" data-say="נא לכתוב כתובת אימייל מלאה, למשל name@office.com."></span></p>
+    <p class="field"><label for="f-phone">טלפון <small>לא חובה</small></label><input id="f-phone" name="phone" type="tel" autocomplete="tel" dir="ltr"></p>
+    <p class="field"><label for="f-office">משרד עורכי דין או חברה <small>לא חובה</small></label><input id="f-office" name="office" autocomplete="organization"></p>
+    <button class="btn go" data-send="שליחה">המשך</button>
+    <p class="small"><span data-how>תוכנת האימייל שלכם תיפתח עם הודעה מוכנה.</span> נא לא לשלוח מסמכים של לקוחות. <a href="../privacy.html">פרטיות</a></p>
+  </form>
+  <div class="sent" data-when="mail" hidden><h2 tabindex="-1">נשאר רק ללחוץ על שליחה</h2><p>ההודעה מוכנה בתוכנת האימייל שלכם. היא תצא רק אחרי שתלחצו שם על שליחה.</p><p class="letter" dir="auto"></p><p>לא נפתח כלום? העתיקו את ההודעה ושלחו אותה אל <a href="mailto:dan@danzlotnikov.com"><bdi>dan@danzlotnikov.com</bdi></a></p><p><button type="button" class="btn quiet" data-copy-letter data-done="ההודעה הועתקה.">העתקת ההודעה</button> <span role="status"></span></p></div>
+  <div class="sent" data-when="ok" hidden><h2 tabindex="-1">תודה</h2><p>קיבלנו את הפרטים ונכתוב לכם.</p></div>
+  <div class="sent" data-when="bad" hidden><h2 tabindex="-1">השליחה לא הצליחה</h2><p>אפשר לשלוח לנו את ההודעה הזאת באימייל: <a href="mailto:dan@danzlotnikov.com"><bdi>dan@danzlotnikov.com</bdi></a></p><p class="letter" dir="auto"></p><p><button type="button" class="btn quiet" data-copy-letter data-done="ההודעה הועתקה.">העתקת ההודעה</button> <span role="status"></span></p></div>
+</dialog>
+<script src="../../script.js" defer></script>
+<script src="../../pages.js" defer></script>
+</body>
+</html>
