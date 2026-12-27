@@ -29,14 +29,22 @@
     }));
   }
 
-  /* The names that were missed */
-  const missed = all('.dot');
-  if (missed.length) {
-    const tell = one('.tell', missed[0].closest('.set')), field = missed[0].closest('.dots');
-    missed.forEach((b) => b.addEventListener('click', () => { press(missed, b); lines(tell, b.dataset.name, b.dataset.why); }));
-    const seen = new IntersectionObserver((e) => { if (e.some((x) => x.isIntersecting)) { seen.disconnect(); field.classList.add('seen'); } }, { threshold: 0.5 });
-    seen.observe(field);
-  }
+  /* What was hidden, and what came back: each strip turns once when it is first seen, then at a press */
+  all('.flip').forEach((b, i) => {
+    const turn = (on) => {
+      b.classList.toggle('on', on);
+      one('.was', b).ariaHidden = String(on);
+      one('.now', b).ariaHidden = String(!on);
+    };
+    turn(false);
+    const seen = new IntersectionObserver((e) => {
+      if (!e.some((x) => x.isIntersecting)) return;
+      seen.disconnect();
+      setTimeout(() => { if (!b.dataset.used) turn(true); }, 500 + 350 * i);
+    }, { threshold: 1 });
+    seen.observe(b);
+    b.addEventListener('click', () => { b.dataset.used = '1'; turn(!b.classList.contains('on')); });
+  });
 
   /* The list of articles, by subject */
   const shelf = one('.shelf');
