@@ -204,7 +204,7 @@ html:not(.js) .pass button{display:none}.js .pass:has([aria-expanded=false]) .pa
 .science li,.who li{background:#fff;border-radius:12px;box-shadow:0 0 0 1px var(--line);padding:22px}
 .face{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:cover;max-width:170px;margin:0 auto 16px;border-radius:50%;background:var(--mist)}
 .fold{display:block;width:100%;max-width:170px;margin:0 auto 16px;fill:none;stroke:var(--ground);stroke-width:5.6;border-radius:50%;stroke-linejoin:round;stroke-linecap:round}.fold path{stroke-dasharray:1.01 1.01;stroke-dashoffset:0}.js .fold.go path{animation:draw 1.8s cubic-bezier(.4,0,.2,1)}@keyframes draw{from{stroke-dashoffset:1.01}}
-.science h3{font-size:clamp(19px,1.6vw,23px);line-height:1.2;text-align:center}
+.science li{text-align:center}.science h3{font-size:clamp(19px,1.6vw,23px);line-height:1.2}.science li p{text-wrap:balance;margin-top:6px;font-size:16px;line-height:1.4;color:var(--soft)}
 
 /* the papers disagree */
 .decide{background:var(--mist);padding:var(--room) var(--side) clamp(40px,3.4vw,56px);display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);grid-template-rows:auto auto auto;column-gap:clamp(32px,5vw,88px);row-gap:28px}
@@ -281,7 +281,7 @@ html:has(.form[open]){overflow:hidden}
   .text dl div{grid-template-columns:1fr}
 }
 @media (max-width:560px){
-  .say .btn.go,.book .btn.go,.btn.sort,.turn .btn,.apart .more .btn{width:100%}.top{gap:6px}.top .name{font-size:28px}.top .btn.go{padding-inline:11px;font-size:15px}.turn p{flex-basis:100%;min-height:2.6em}.spot{left:var(--xm);top:var(--ym)}.pass h3{margin-bottom:6px}.countries .page ul{gap:6px}.page li b{font-size:16px;line-height:1.2}.page li span{font-size:14px;line-height:1.25}.pass .page{padding:12px}.cover{gap:4%}.science ul{grid-template-columns:minmax(0,1fr)}.science li{display:grid;grid-template-columns:84px 1fr;column-gap:18px;align-items:center;padding:16px}.science h3{text-align:start}.science :is(.fold,.face){margin:0}
+  .say .btn.go,.book .btn.go,.btn.sort,.turn .btn,.apart .more .btn{width:100%}.top{gap:6px}.top .name{font-size:28px}.top .btn.go{padding-inline:11px;font-size:15px}.turn p{flex-basis:100%;min-height:2.6em}.spot{left:var(--xm);top:var(--ym)}.pass h3{margin-bottom:6px}.countries .page ul{gap:6px}.page li b{font-size:16px;line-height:1.2}.page li span{font-size:14px;line-height:1.25}.pass .page{padding:12px}.cover{gap:4%}.science ul{grid-template-columns:minmax(0,1fr)}.science li{display:grid;grid-template-columns:84px 1fr;column-gap:18px;align-items:center;padding:16px;text-align:start}.science :is(.fold,.face){margin:0}
   .row ul{grid-template-columns:repeat(6,minmax(0,1fr));gap:7px}.row{padding-inline-start:22px}.key{padding-inline-start:22px;gap:4px 16px}
   .pp .tag{font-size:13px;padding:4px 7px;inset:-11px auto auto 8px}
   .how li{grid-template-columns:44px 1fr;column-gap:14px}.how li::before{width:44px;height:44px;line-height:44px;font-size:23px}
