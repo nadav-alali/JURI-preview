@@ -4,15 +4,15 @@
 <meta charset="utf-8">
 <meta name="robots" content="noindex, nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>המידע של הלקוחות ומגבלות המערכת · יורי</title>
-<meta name="description" content="לאן מגיעים מסמכי הלקוחות כשמשרד עורכי דין משתמש ביורי, ומהן המגבלות של יורי.">
+<title>המידע של הלקוחות, והמגבלות של יורי · יורי</title>
+<meta name="description" content="לאן מגיעים מסמכי הלקוחות כשמשרד עורכי דין עובד עם יורי, ומה יורי לא יודע לעשות.">
 <link rel="alternate" hreflang="en" href="https://nadav-alali.github.io/JURI-preview/data.html">
 <link rel="alternate" hreflang="he" href="https://nadav-alali.github.io/JURI-preview/he/data.html">
 <link rel="alternate" hreflang="x-default" href="https://nadav-alali.github.io/JURI-preview/data.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Juri">
-<meta property="og:title" content="המידע של הלקוחות ומגבלות המערכת · יורי">
-<meta property="og:description" content="לאן מגיעים מסמכי הלקוחות כשמשרד עורכי דין משתמש ביורי, ומהן המגבלות של יורי.">
+<meta property="og:title" content="המידע של הלקוחות, והמגבלות של יורי · יורי">
+<meta property="og:description" content="לאן מגיעים מסמכי הלקוחות כשמשרד עורכי דין עובד עם יורי, ומה יורי לא יודע לעשות.">
 <meta property="og:url" content="https://nadav-alali.github.io/JURI-preview/he/data.html">
 <meta property="og:image" content="https://nadav-alali.github.io/JURI-preview/img/share-he.jpg">
 <meta property="og:image:width" content="1200">
@@ -37,47 +37,47 @@
 </header>
 <main id="main">
 <article class="text">
-<h1>המידע של הלקוחות ומגבלות המערכת</h1>
-<p>יורי משתמש בשירות בינה מלאכותית חיצוני, ומידע של לקוחות מועבר לשירות הזה. בעמוד הזה מוסבר איזה מידע מועבר ולאן.</p>
-<h2>לאן מגיע המידע</h2>
-<dl><div><dt>מה יורי קורא</dt><dd>את ההודעות בתיבת ה-<bdi>Gmail</bdi> שהמשרד מחבר ליורי, ואת הקבצים המצורפים אליהן.</dd></div><div><dt>מה מגיע לשירות הבינה המלאכותית</dt><dd>האימיילים והמסמכים של התיק, כטקסט וכתמונות, דרך ה-<bdi>API</bdi> של <bdi>Claude</bdi>, של חברת <bdi>Anthropic</bdi>. גם הטקסט של אימיילים חדשים מכתובות שיורי לא מכיר מגיע לשם, כדי לבדוק אם מדובר בפנייה של לקוח פוטנציאלי. התנאים המסחריים של <bdi>Anthropic</bdi> אוסרים עליה לאמן מודלים על המידע הזה.</dd></div><div><dt>איפה המידע נשמר</dt><dd>בשרת של חברת <bdi>Render</bdi> בפרנקפורט. הגיבוי מוצפן לפני שהוא יוצא מהשרת ונשמר אצל חברת <bdi>Supabase</bdi>, שאין בידיה מפתח לפענוח.</dd></div><div><dt>איך מסירים לקוח</dt><dd>הפעולה ״הסרת הלקוח/ה״ מוחקת מיורי את התיק, את המסמכים ואת הטיוטות. האימיילים של הלקוח נשארים בתיבת ה-<bdi>Gmail</bdi> שלכם.</dd></div></dl>
-<h2>המצב הפרטי</h2>
-<p>במצב הפרטי יורי מסתיר שמות, כתובות, פרטי קשר ומספרי זהות במחשב של המשרד עצמו, ורק הטקסט המוסווה מגיע לשירות הבינה המלאכותית. המצב הזה פועל על אימיילים ועל מסמכי טקסט, ולא על סריקות, תמונות או קובצי Word. הוא עלול להחמיץ שם, ולכן גם תיק מוסווה נשאר חומר סודי. הפיילוט שלנו עדיין לא פועל כך, ולכן מה שכתוב למעלה חל על הפיילוט. <a href="anonymization.html">איך המצב הפרטי עובד</a></p>
-<h2>מה ממתין להחלטת עורך דין</h2>
-<dl><div><dt>פתיחת תיק</dt><dd>יורי מסמן אימיילים חדשים שנראים כמו פניות של לקוחות פוטנציאליים. תיק נפתח רק באישור עורך דין.</dd></div><div><dt>סתירה בין מסמכים</dt><dd>כשיש סתירה לגבי עובדה, כל תנאי שתלוי בה נשאר פתוח עד שעורך דין מכריע.</dd></div><div><dt>המסלול</dt><dd>כל עוד עורך דין לא אישר את המסלול, יורי לא מכין טפסים ולא מזכיר מסלול בפני הלקוח. בתיק פולני הוא עדיין לא עושה את זה גם אחרי האישור.</dd></div><div><dt>כל אימייל</dt><dd>כשמבקשים ממנו, יורי כותב טיוטה ב-<bdi>Gmail</bdi>. העריכה והשליחה נעשות בידי אדם.</dd></div></dl>
+<h1>המידע של הלקוחות, והמגבלות של יורי</h1>
+<p>יורי נעזר בשירות בינה מלאכותית חיצוני, ולכן מידע של לקוחות יוצא מהמשרד. כאן כתוב מה יוצא, ולאן.</p>
+<h2>לאן המידע מגיע</h2>
+<dl><div><dt>מה יורי קורא</dt><dd>את המיילים בתיבת ה-<bdi>Gmail</bdi> שהמשרד מחבר ליורי, ואת הקבצים המצורפים אליהם.</dd></div><div><dt>מה נשלח לבינה המלאכותית</dt><dd>המיילים והמסמכים של התיק נשלחים, כטקסט וכתמונות, ל-<bdi>Claude</bdi> של חברת <bdi>Anthropic</bdi> באמצעות <bdi>API</bdi>. גם הטקסט של מיילים חדשים מכתובות שיורי לא מכיר נשלח לשם, כדי לבדוק אם זו פנייה של לקוח חדש. התנאים המסחריים של <bdi>Anthropic</bdi> אוסרים עליה לאמן מודלים על המידע הזה.</dd></div><div><dt>איפה המידע נשמר</dt><dd>בשרת של חברת <bdi>Render</bdi> בפרנקפורט. הגיבוי מוצפן עוד לפני שהוא יוצא מהשרת, ונשמר אצל חברת <bdi>Supabase</bdi>, שאין לה מפתח לפענוח.</dd></div><div><dt>איך מסירים לקוח</dt><dd>הפעולה ״הסרת הלקוח/ה״ מוחקת מיורי את התיק, את המסמכים ואת הטיוטות. המיילים של הלקוח נשארים בתיבת ה-<bdi>Gmail</bdi> שלכם.</dd></div></dl>
+<h2>מצב פרטיות</h2>
+<p>במצב פרטיות יורי מסתיר שמות, כתובות, פרטי קשר ומספרי זהות במחשב של המשרד, ורק אחר כך הטקסט נשלח לבינה המלאכותית. המצב הזה פועל על מיילים ועל מסמכי טקסט, ולא על סריקות, תמונות או קובצי <bdi>Word</bdi>. הוא עלול לפספס שמות, ולכן גם תיק שהשמות בו הוסתרו נשאר חומר סודי. בפיילוט שלנו המצב הזה עוד לא פועל, ולכן כל מה שכתוב בסעיפים הקודמים חל על הפיילוט. <a href="anonymization.html">כך עובד מצב הפרטיות</a></p>
+<h2>מה מחכה להחלטה של עורך דין</h2>
+<dl><div><dt>פתיחת תיק</dt><dd>יורי מסמן מיילים חדשים שנראים כמו פנייה של לקוח חדש. התיק נפתח רק אחרי שעורך דין מאשר.</dd></div><div><dt>סתירה בין מסמכים</dt><dd>כשיש סתירה לגבי עובדה, כל תנאי שתלוי בה נשאר פתוח עד שעורך דין מכריע.</dd></div><div><dt>המסלול</dt><dd>כל עוד עורך דין לא אישר את המסלול, יורי לא מכין טפסים ולא כותב ללקוח על שום מסלול. בתיק פולני זה עדיין המצב גם אחרי האישור.</dd></div><div><dt>שליחת מיילים</dt><dd>כשמבקשים ממנו, יורי כותב טיוטה ב-<bdi>Gmail</bdi>. את הטיוטה עורך ושולח תמיד אדם.</dd></div></dl>
 <h2>המגבלות של יורי</h2>
-<ul><li>הוא לא נותן ייעוץ משפטי. הכללים שלו נכתבו לפי מקורות רשמיים, ואף עורך דין עדיין לא אישר אותם.</li>
-<li>הוא עושה טעויות. הוא עלול לטעות בקריאת מסמך או להחמיץ עובדה, ולכן עורך דין חייב לבדוק את העבודה שלו.</li>
+<ul><li>הוא לא נותן ייעוץ משפטי. הכללים שלו נכתבו לפי מקורות רשמיים, ועדיין לא אושרו בידי עורך דין.</li>
+<li>הוא עושה טעויות. הוא עלול לטעות בקריאת מסמך או לפספס עובדה, ולכן עורך דין חייב לבדוק את מה שיורי מכין.</li>
 <li>הוא לא קורא קובצי <bdi>Word</bdi> ותמונות <bdi>HEIC</bdi> מאייפון, ובקובץ <bdi>PDF</bdi> הוא קורא רק את ששת העמודים הראשונים. הוא מציין מה לא קרא.</li>
-<li>מסמכים בכתב יד גרמני ישן (<bdi lang="de">Kurrent</bdi>, <bdi lang="de">Sütterlin</bdi>) עדיין צריך לקרוא בעצמכם.</li>
-<li>הוא לא חותם, לא שולח ולא מגיש דבר.</li></ul>
-<h2>במה הוא מטפל</h2>
-<p>בתיקים גרמניים, בשלושה מסלולים: סעיף 116(2) לחוק היסוד הגרמני, וסעיפים 15 ו-5 לחוק האזרחות הגרמני. הצהרה לפי סעיף 5 צריכה להתקבל עד 19 באוגוסט 2031. </p>
-<p>בתיקים פולניים, בארבעה: אישור החזקה באזרחות, השבת האזרחות, הענקת אזרחות בידי הנשיא והכרה כאזרח. יורי עדיין לא מכיר את הכללים של ליטא ולטביה.</p>
-<p>יורי קורא עברית, אנגלית וגרמנית, והממשק שלו בעברית או באנגלית.</p>
-<h2>מה נדרש לפיילוט</h2>
-<p>תיבת <bdi>Gmail</bdi>, עורך דין שיאשר את המסלולים וכמה תיקים קטנים שתאשרו.</p>
+<li>מסמכים בכתב יד גרמני ישן (<bdi lang="de">Kurrent</bdi>, <bdi lang="de">Sütterlin</bdi>) עדיין תצטרכו לקרוא בעצמכם.</li>
+<li>הוא לא חותם, לא שולח ולא מגיש.</li></ul>
+<h2>באילו תיקים הוא מטפל</h2>
+<p>בתיקים גרמניים, בשלושה מסלולים: סעיף 116(2) לחוק היסוד הגרמני, וסעיפים 15 ו-5 לחוק האזרחות הגרמני. הצהרה לפי סעיף 5 צריכה להגיע לרשויות עד 19 באוגוסט 2031.</p>
+<p>בתיקים פולניים, בארבעה מסלולים: אישור האזרחות, השבת האזרחות, הענקת אזרחות בידי הנשיא והכרה כאזרח. ביורי עדיין אין כללים לליטא וללטביה.</p>
+<p>יורי קורא עברית, אנגלית וגרמנית. המסכים שלו בעברית או באנגלית.</p>
+<h2>מה צריך כדי להצטרף לפיילוט</h2>
+<p>תיבת <bdi>Gmail</bdi>, עורך דין שיאשר את המסלולים וכמה תיקים קטנים להתחלה.</p>
 </article>
 </main>
 <footer class="foot">
-  <p>כל התיקים באתר הזה בדויים.</p>
+  <p>התיקים באתר הם דוגמאות.</p>
   <ul><li><a href="data.html" aria-current="page">המידע של הלקוחות</a></li><li><a href="privacy.html">פרטיות</a></li><li><a href="accessibility.html">הצהרת נגישות</a></li><li><a href="imprint.html">פרטי המפעיל</a></li></ul>
 </footer>
-<dialog class="form" id="form" aria-labelledby="form-h" data-mail="{&quot;to&quot;: &quot;dan@danzlotnikov.com&quot;, &quot;subject&quot;: &quot;יורי: הדגמה של 30 דקות&quot;, &quot;hello&quot;: &quot;שלום דן,\n\nאשמח לתאם הדגמה של יורי (30 דקות).&quot;, &quot;labels&quot;: [&quot;שם&quot;, &quot;אימייל&quot;, &quot;טלפון&quot;, &quot;משרד&quot;]}">
+<dialog class="form" id="form" aria-labelledby="form-h" data-mail="{&quot;to&quot;: &quot;dan@danzlotnikov.com&quot;, &quot;subject&quot;: &quot;הדגמה של יורי&quot;, &quot;hello&quot;: &quot;שלום דן,\n\nאשמח לתאם הדגמה של יורי.&quot;, &quot;labels&quot;: [&quot;שם&quot;, &quot;מייל&quot;, &quot;טלפון&quot;, &quot;משרד&quot;]}">
   <button type="button" class="x" data-close aria-label="סגירה">&times;</button>
   <form novalidate>
     <h2 id="form-h">בואו נדבר</h2>
-    <p>הדגמה של 30 דקות עם דן זלוטניקוב, על תיק של משפחה בדויה. השאירו שם ואימייל, ונתאם מועד.</p>
-    <p class="field"><label for="f-name">שם</label><input id="f-name" name="name" autocomplete="name" required aria-describedby="e-name"><span class="err" id="e-name" data-say="נא לכתוב שם."></span></p>
-    <p class="field"><label for="f-mail">אימייל</label><input id="f-mail" name="email" type="email" inputmode="email" autocomplete="email" dir="ltr" required aria-describedby="e-mail"><span class="err" id="e-mail" data-say="נא לכתוב כתובת אימייל מלאה, למשל name@office.com."></span></p>
+    <p>הדגמה של חצי שעה עם דן זלוטניקוב. השאירו שם ומייל, ונתאם מועד.</p>
+    <p class="field"><label for="f-name">שם</label><input id="f-name" name="name" autocomplete="name" required aria-describedby="e-name"><span class="err" id="e-name" data-say="נא להזין את השם."></span></p>
+    <p class="field"><label for="f-mail">מייל</label><input id="f-mail" name="email" type="email" inputmode="email" autocomplete="email" dir="ltr" required aria-describedby="e-mail"><span class="err" id="e-mail" data-say="נא להזין כתובת מייל מלאה, למשל name@office.com."></span></p>
     <p class="field"><label for="f-phone">טלפון <small>לא חובה</small></label><input id="f-phone" name="phone" type="tel" autocomplete="tel" dir="ltr"></p>
-    <p class="field"><label for="f-office">משרד עורכי דין או חברה <small>לא חובה</small></label><input id="f-office" name="office" autocomplete="organization"></p>
+    <p class="field"><label for="f-office">משרד או חברה <small>לא חובה</small></label><input id="f-office" name="office" autocomplete="organization"></p>
     <button class="btn go" data-send="שליחה">המשך</button>
-    <p class="small"><span data-how>תוכנת האימייל שלכם תיפתח עם הודעה מוכנה.</span> נא לא לשלוח מסמכים של לקוחות. <a href="privacy.html">פרטיות</a></p>
+    <p class="small"><span data-how>תוכנת המייל שלכם תיפתח עם הודעה מוכנה.</span> נא לא לשלוח מסמכים של לקוחות. <a href="privacy.html">פרטיות</a></p>
   </form>
-  <div class="sent" data-when="mail" hidden><h2 tabindex="-1">נשאר רק ללחוץ על שליחה</h2><p>ההודעה מוכנה בתוכנת האימייל שלכם. היא תצא רק אחרי שתלחצו שם על שליחה.</p><p class="letter" dir="auto"></p><p>לא נפתח כלום? העתיקו את ההודעה ושלחו אותה אל <a href="mailto:dan@danzlotnikov.com"><bdi>dan@danzlotnikov.com</bdi></a></p><p><button type="button" class="btn quiet" data-copy-letter data-done="ההודעה הועתקה.">העתקת ההודעה</button> <span role="status"></span></p></div>
-  <div class="sent" data-when="ok" hidden><h2 tabindex="-1">תודה</h2><p>קיבלנו את הפרטים ונכתוב לכם.</p></div>
-  <div class="sent" data-when="bad" hidden><h2 tabindex="-1">השליחה לא הצליחה</h2><p>אפשר לשלוח לנו את ההודעה הזאת באימייל: <a href="mailto:dan@danzlotnikov.com"><bdi>dan@danzlotnikov.com</bdi></a></p><p class="letter" dir="auto"></p><p><button type="button" class="btn quiet" data-copy-letter data-done="ההודעה הועתקה.">העתקת ההודעה</button> <span role="status"></span></p></div>
+  <div class="sent" data-when="mail" hidden><h2 tabindex="-1">עוד לחיצה אחת</h2><p>ההודעה מחכה בתוכנת המייל שלכם. היא תישלח רק כשתלחצו שם על ״שליחה״.</p><p class="letter" dir="auto"></p><p>לא נפתח כלום? העתיקו את ההודעה ושלחו אותה אל <a href="mailto:dan@danzlotnikov.com"><bdi>dan@danzlotnikov.com</bdi></a></p><p><button type="button" class="btn quiet" data-copy-letter data-done="ההודעה הועתקה.">העתקת ההודעה</button> <span role="status"></span></p></div>
+  <div class="sent" data-when="ok" hidden><h2 tabindex="-1">תודה!</h2><p>קיבלנו את הפרטים ונחזור אליכם.</p></div>
+  <div class="sent" data-when="bad" hidden><h2 tabindex="-1">ההודעה לא נשלחה</h2><p>אפשר לשלוח לנו אותה במייל: <a href="mailto:dan@danzlotnikov.com"><bdi>dan@danzlotnikov.com</bdi></a></p><p class="letter" dir="auto"></p><p><button type="button" class="btn quiet" data-copy-letter data-done="ההודעה הועתקה.">העתקת ההודעה</button> <span role="status"></span></p></div>
 </dialog>
 <script src="../script.js" defer></script>
 </body>
