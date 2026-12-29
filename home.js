@@ -150,26 +150,6 @@
     onView(list, async () => { for (const li of list.children) { await wait(330); li.classList.add('seen'); } });
   }
 
-  /* ---------------------------------------------------------------- The stamp */
-  const desk = one('.desk2'), paper = one('.slip3'), word = one('button', desk), last3 = one('.wait', paper), says = one('b', last3), before = says.textContent, names = JSON.parse(word.dataset.labels);
-  const stamp = (on) => {
-    word.setAttribute('aria-pressed', String(on));
-    word.textContent = names[Number(on)];
-    paper.classList.toggle('ok', on);
-    last3.classList.toggle('done', on);
-    says.textContent = on ? last3.dataset.ok : before;
-    desk.classList.remove('hit');
-    if (!on) return;
-    const tool = one('.stamp').getBoundingClientRect(), mark = one('.print').getBoundingClientRect();
-    desk.style.setProperty('--drop', `${mark.top + mark.height / 2 - tool.bottom + 14}px`);
-    void desk.offsetWidth;
-    desk.classList.add('hit');
-  };
-  says.setAttribute('aria-live', 'polite');
-  word.hidden = false;
-  word.textContent = names[0];
-  [word, paper].forEach((b) => b.addEventListener('click', () => stamp(word.getAttribute('aria-pressed') !== 'true')));
-
   /* ---------------------------------------------------------------- The names */
   const letter = one('.solo'), hide = one('button', letter), says2 = JSON.parse(hide.dataset.labels);
   const mask = (on) => { letter.dataset.step = Number(on); hide.textContent = says2[Number(on)]; };
