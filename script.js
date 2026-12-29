@@ -1,4 +1,4 @@
-/* The pages read without this file. With it the demos answer, the brain is typed out and every "Book a demo" opens the form. */
+/* The pages read without this file. With it every booking button opens the form, and the demos on how.html answer. */
 (() => {
   'use strict';
   /* Where the form is sent: an https address that takes a POST with JSON. Empty: the visitor's own email program sends it. */
@@ -299,7 +299,7 @@
   }
 
   /* ---------------------------------------------------------------- What crosses the line between the two brains */
-  all('.veil').forEach((v) => {
+  all('.veil:not(.solo)').forEach((v) => {
     const button = one('.turn button', v), said = one('.turn p', v), labels = JSON.parse(v.dataset.buttons), notes = JSON.parse(v.dataset.notes);
     button.hidden = false;
     button.addEventListener('click', () => {
@@ -310,10 +310,7 @@
     });
   });
 
-  /* ---------------------------------------------------------------- Passports, and the steps on Juri's own screens */
-  all('.pass button').forEach((b) => b.addEventListener('click', () => b.setAttribute('aria-expanded', String(b.getAttribute('aria-expanded') !== 'true'))));
-  const first = one('.pass button');
-  if (first) onView(first, async () => { await wait(500); if (!one('.pass [aria-expanded=true]')) first.setAttribute('aria-expanded', 'true'); }, 0.6);
+  /* ---------------------------------------------------------------- The steps on Juri's own screens */
   const tour = one('.tour');
   if (tour) {
     const steps = all('.how [data-step][aria-pressed]'), shots = all('.shot', tour);
