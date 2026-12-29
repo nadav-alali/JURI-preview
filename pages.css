@@ -1,4 +1,4 @@
-/* The pages beside the home page: team, anonymization and blog. styles.css comes first. */
+/* The pages beside the home page: anonymization and blog. styles.css comes first. */
 .more main{background:#fff}
 .first{background:var(--ground);color:#fff;padding:clamp(48px,6vw,96px) var(--side) clamp(44px,5vw,80px)}
 .first h1{font-size:clamp(38px,4.6vw,66px);max-width:17em}.first .lead>p{margin-top:20px;font-size:clamp(18px,1.45vw,21px);max-width:36em}
@@ -12,11 +12,6 @@ th bdi{white-space:nowrap}table{border-collapse:collapse;width:100%;font-size:17
 
 /* booking at the foot of a page */
 .call{background:var(--ground);color:#fff;padding:var(--room) var(--side)}.call p{margin:14px 0 26px;font-size:clamp(18px,1.45vw,21px);max-width:34em}.call .btn{background:#fff;color:var(--deep)}.call .btn:hover{background:var(--mist)}.call :focus-visible{outline-color:var(--case)}
-
-/* the team */
-.who{background:var(--pale);padding:var(--room) var(--side)}.who ul{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2.2vw,30px)}.who li{padding:clamp(22px,2.4vw,34px);text-align:center}
-.who :is(.fold,.face){max-width:280px;margin-bottom:24px}.who h2{font-size:clamp(25px,2.1vw,31px)}.who li p{text-wrap:balance;margin-top:8px;color:var(--soft)}
-.fold{border-radius:50%;background:#fff}.who .fold,.science .fold{stroke-width:5.6}
 
 /* anonymization */
 .rec{font-size:16px;color:#d5e0f2;margin-top:18px}.status{margin-top:26px;padding:20px 24px;border-radius:10px;background:rgb(255 255 255/.1);max-width:52em}.status b{color:var(--case)}
@@ -97,6 +92,6 @@ input[type=range]{width:100%;max-width:640px;height:44px;margin:0;accent-color:v
 @media (min-width:1180px){.prose{position:relative}.margin{float:inline-end;clear:both;width:300px;margin:.2em 0 1em;margin-inline-start:0}.prose>*:not(.margin){margin-inline-end:0}.prose>:not(.margin):not(:is(h2:first-child)){max-width:38em}}
 @media (max-width:1000px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}.cards li,.shelf .cards:not(.some) li:nth-child(n+5),.next .cards li{grid-column:span 1}.shelf .cards:not(.some) li:nth-child(6){grid-column:1/-1}.cites{grid-template-columns:minmax(0,1fr)}.town{grid-template-columns:repeat(25,minmax(0,1fr))}}
 @media (max-width:900px){.bench ul{grid-template-columns:minmax(0,1fr)}.bench li{gap:16px}.doors .doors{grid-template-columns:repeat(4,minmax(0,1fr));gap:22px 16px}.frame{aspect-ratio:1/1.55}}
-@media (max-width:640px){.cards{grid-template-columns:minmax(0,1fr)}.shelf .cards:not(.some) li:first-child a{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto}.shelf .cards:not(.some) li:first-child .motif{grid-row:auto;min-height:0;height:auto}.who ul{grid-template-columns:minmax(0,1fr)}.who li{display:grid;grid-template-columns:112px minmax(0,1fr);gap:20px;align-items:center;text-align:start}.who :is(.fold,.face){margin:0}.call .btn{width:100%}
+@media (max-width:640px){.cards{grid-template-columns:minmax(0,1fr)}.shelf .cards:not(.some) li:first-child a{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto}.shelf .cards:not(.some) li:first-child .motif{grid-row:auto;min-height:0;height:auto}.call .btn{width:100%}
   .track{grid-template-columns:minmax(0,1fr);gap:4px}.track li::before,.track li:is(:first-child,:last-child)::before{inset:0 auto;width:3px;height:auto;inset-inline:26px auto}.track li:first-child::before{top:50%}.track li:last-child::before{bottom:50%}.track button{grid-template-columns:48px 1fr;justify-items:start;align-items:center;text-align:start;gap:16px}.letter2{line-height:2.3}.doors button b{font-size:16px}:is(th,td){padding-inline-end:12px}}
 @media (max-width:480px){.doors .doors{gap:18px 12px}.frame{box-shadow:0 0 0 4px var(--ground)}.doors button b{font-size:15px}.doors small{font-size:14px}.chart{padding:12px 8px}.chart svg{font-size:25px}.chart .v{font-size:27px}.town{grid-template-columns:repeat(20,minmax(0,1fr))}}

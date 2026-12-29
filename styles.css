@@ -185,7 +185,7 @@ html:not(.js) .slip{visibility:visible;opacity:1;translate:0 0}html:not(.js) .sl
 .science{background:var(--pale);padding:var(--room) var(--side);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:32px clamp(32px,5vw,88px);align-items:center}
 .science .lead{grid-column:auto}.science .lead p+p{margin-top:24px}
 .science ul{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,1.8vw,26px)}
-.science li,.who li{background:#fff;border-radius:12px;box-shadow:0 0 0 1px var(--line);padding:22px}
+.science li{background:#fff;border-radius:12px;box-shadow:0 0 0 1px var(--line);padding:22px}
 .face{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:cover;max-width:170px;margin:0 auto 16px;border-radius:50%;background:var(--mist)}
 .fold{display:block;width:100%;max-width:170px;margin:0 auto 16px;fill:none;stroke:var(--ground);stroke-width:5.6;border-radius:50%;stroke-linejoin:round;stroke-linecap:round}.fold path{stroke-dasharray:1.01 1.01;stroke-dashoffset:0}.js .fold.go path{animation:draw 1.8s cubic-bezier(.4,0,.2,1)}@keyframes draw{from{stroke-dashoffset:1.01}}
 .science li{text-align:center}.science h3{font-size:clamp(19px,1.6vw,23px);line-height:1.2}.science li p{text-wrap:balance;margin-top:6px;font-size:16px;line-height:1.4;color:var(--soft)}
