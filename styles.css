@@ -33,8 +33,19 @@ img{display:block;max-width:100%;height:auto}
 /* the bar on top */
 .top{position:sticky;top:0;z-index:5;height:var(--bar);display:flex;align-items:center;gap:8px clamp(10px,1.6vw,28px);padding-inline:var(--edge);background:#fff;box-shadow:0 1px 0 #d0d6df}
 .top a:not(.btn){display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;text-decoration:none}.top a:not(.btn):is(:hover,[aria-current]){text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.35em}
-.top .name{font:400 32px/1 var(--head);color:var(--ground)}
-.top>nav{position:absolute;left:50%;transform:translateX(-50%)}.top .lang{margin-inline-start:auto}.top>nav ul{display:flex;gap:clamp(12px,1.8vw,28px)}.top nav a,.lang{font-size:16px}
+.top a.name:not(.btn){direction:ltr;font:400 32px/1 var(--head);color:var(--ground);text-decoration:none}
+/* the logo: on hover the dot of the i hops over every letter and lands back in its place (script.js adds .hop) */
+.name span{display:inline-block;position:relative;transform-origin:50% .834em}.name b{display:inline-block;clip-path:inset(.275em -.2em -.4em)}
+.name span:last-child::after{content:"i";position:absolute;inset:0;clip-path:inset(-.3em -.2em .725em);transform-origin:.172em .148em;transition:color .25s}.name:is(:hover,:focus-visible,.hop) span:last-child::after{color:#f08c2e}
+.hop span:nth-child(1){--hit:.42s}.hop span:nth-child(2){--hit:.7s}.hop span:nth-child(3){--hit:.94s}.hop span:nth-child(4){--hit:1.18s}
+.hop span{animation:dip .3s var(--hit) ease-out}.hop span:last-child::after{animation:dot-x 1.5s linear,dot-y 1.5s linear}
+@keyframes dip{0%{transform:none}35%{transform:translateY(.05em) scale(1.05,.86)}70%{transform:translateY(-.02em) scale(.98,1.04)}to{transform:none}}
+@keyframes dot-x{0%,5%{translate:0}28%{translate:-1.36em}46.7%{translate:-.75em}62.7%{translate:-.4em}78.7%,to{translate:0}}
+@keyframes dot-y{0%{transform:translateY(0em) scale(1,1) rotate(0deg)}5%{transform:translateY(.03em) scale(1.25,.7) rotate(0deg);animation-timing-function:cubic-bezier(.2,.7,.4,1)}16%{transform:translateY(-.5em) scale(1,1) rotate(-150deg);animation-timing-function:cubic-bezier(.6,0,.8,.3)}27%{transform:translateY(-.11em) scale(1,1) rotate(-270deg)}28.5%{transform:translateY(-.06em) scale(1.25,.7) rotate(-270deg);animation-timing-function:cubic-bezier(.2,.7,.4,1)}
+  37.5%{transform:translateY(-.42em) scale(1,1) rotate(-225deg);animation-timing-function:cubic-bezier(.6,0,.8,.3)}46%{transform:translateY(.04em) scale(1,1) rotate(-180deg)}47.3%{transform:translateY(.09em) scale(1.25,.7) rotate(-180deg);animation-timing-function:cubic-bezier(.2,.7,.4,1)}55%{transform:translateY(-.3em) scale(1,1) rotate(-135deg);animation-timing-function:cubic-bezier(.6,0,.8,.3)}62%{transform:translateY(.04em) scale(1,1) rotate(-90deg)}63.3%{transform:translateY(.09em) scale(1.25,.7) rotate(-90deg);animation-timing-function:cubic-bezier(.2,.7,.4,1)}
+  71%{transform:translateY(-.36em) scale(1,1) rotate(-45deg);animation-timing-function:cubic-bezier(.6,0,.8,.3)}78%{transform:translateY(0em) scale(1,1) rotate(0deg)}80%{transform:translateY(.05em) scale(1.25,.72) rotate(0deg);animation-timing-function:ease-out}88%{transform:translateY(-.1em) scale(1,1) rotate(0deg);animation-timing-function:ease-in}95%{transform:translateY(.01em) scale(1.08,.92) rotate(0deg)}to{transform:translateY(0em) scale(1,1) rotate(0deg)}}
+.top>nav{position:absolute;left:50%;transform:translateX(-50%)}.top .lang{margin-inline-start:auto}.top>nav ul{display:flex;gap:clamp(8px,calc(3vw - 20px),44px)}.top nav a,.lang{font-size:17px}
+.top>nav li a:not(.btn){min-width:0;padding-inline:14px}
 .menu{display:none}
 .lang{padding-inline:6px}
 .top .btn.go{font-size:17px;min-height:46px;padding:8px 20px}
@@ -249,7 +260,7 @@ html:has(.form[open]){overflow:hidden}
 .text dl div{display:grid;grid-template-columns:13em 1fr;gap:4px 28px;padding:16px 0;border-top:1px solid var(--line)}.text dt{font-family:var(--head);line-height:1.35}
 .text .ways{display:flex;flex-direction:column;align-items:flex-start}.owner{background:#ffe9cd;padding:2px 6px;font-size:16px;unicode-bidi:isolate}
 
-@media (max-width:1180px){.top>nav ul{gap:14px}.top nav a,.lang{font-size:15px}}
+@media (max-width:1180px){.top nav a,.lang{font-size:16px}}
 @media (max-width:1060px){.read{grid-template-columns:1fr;gap:12px}.science{grid-template-columns:minmax(0,1fr)}}
 @media (max-width:1000px){.top>nav{display:none}
   .menu{display:block}.menu summary{display:flex;align-items:center;min-height:44px;padding:0 12px;border-radius:8px;box-shadow:inset 0 0 0 1.5px var(--ground);cursor:pointer;list-style:none;font-size:16px}.menu summary::-webkit-details-marker{display:none}

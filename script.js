@@ -17,6 +17,15 @@
   };
   document.documentElement.classList.add('js');
 
+  /* ---------------------------------------------------------------- The logo: the dot hops once for each visit of the pointer, and always finishes */
+  const logo = one('.top .name');
+  if (logo && !still) {
+    const hop = () => logo.classList.add('hop');
+    logo.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') hop(); });
+    logo.addEventListener('focus', () => { if (logo.matches(':focus-visible')) hop(); });
+    logo.addEventListener('animationend', (e) => { if (e.animationName === 'dot-x') logo.classList.remove('hop'); });
+  }
+
   /* ---------------------------------------------------------------- The form */
   const form = one('#form');
   if (form && form.showModal) {
