@@ -41,19 +41,20 @@
 <h2>Where client data goes</h2>
 <dl><div><dt>What Juri reads</dt><dd>The Gmail mailbox your office connects, with its attachments.</dd></div><div><dt>What the AI service receives</dt><dd>The emails and documents of a case, as text and images, through Anthropic’s Claude API. It also receives the text of new emails from senders Juri does not know, to check whether they are enquiries. Anthropic’s commercial terms do not allow it to train its models on this data.</dd></div><div><dt>Where it is stored</dt><dd>On a server in Frankfurt, run by Render. The backup is encrypted before it leaves that server and is kept at Supabase, which has no key to it.</dd></div><div><dt>How a client is removed</dt><dd>“Offboard” deletes the client’s case, documents and drafts from Juri. The client’s emails stay in your Gmail.</dd></div></dl>
 <h2>Private mode</h2>
-<p>In private mode, Juri covers names, addresses, contact details and ID numbers on your office’s own computer, and only the masked text goes to the AI service. It works on emails and text documents, not on scans, photos or Word files. It can miss a name, so a masked file stays confidential. Our pilot does not run it yet, so what is written above applies to the pilot. <a href="anonymization.html">How private mode works</a></p>
+<p>In private mode, Juri covers names, addresses, contact details and ID numbers on your office’s own computer, and only the masked text goes to the AI service. It works on emails and text documents, not on scans or photos. It can miss a name, so a masked file stays confidential. Our pilot does not run it yet, so what is written above applies to the pilot. <a href="anonymization.html">How private mode works</a></p>
 <h2>What waits for a lawyer</h2>
-<dl><div><dt>Starting a case</dt><dd>Juri suggests which new emails are enquiries. A case starts when a lawyer says so.</dd></div><div><dt>A disagreement between papers</dt><dd>A condition that depends on the disputed fact stays open until a lawyer settles it.</dd></div><div><dt>The route</dt><dd>Before a lawyer confirms it, Juri drafts no form and names no route to the client. In a Polish case it does neither yet.</dd></div><div><dt>Every email</dt><dd>Juri writes a draft in Gmail when asked. A person edits it and sends it.</dd></div></dl>
+<dl><div><dt>Starting a case</dt><dd>Juri suggests which new emails are enquiries. A case starts when a lawyer says so.</dd></div><div><dt>A disagreement between papers</dt><dd>A condition that depends on the disputed fact stays open until a lawyer settles it.</dd></div><div><dt>The route</dt><dd>Before a lawyer confirms it, Juri drafts no form and names no route to the client. In Polish and Lithuanian cases it does neither yet, even after that.</dd></div><div><dt>Every email</dt><dd>Juri writes a draft in Gmail when asked. A person edits it and sends it.</dd></div></dl>
 <h2>What Juri cannot do</h2>
 <ul><li>It gives no legal advice. Its rules were drafted from official sources, and no lawyer has signed them off yet.</li>
 <li>It makes mistakes. It can misread a document or miss a fact, so a lawyer has to check its work.</li>
-<li>It does not read Word files, HEIC photos from an iPhone, or a PDF beyond page six. It lists what it left out.</li>
+<li>It does not read old Word files (.doc), a PDF beyond page six, or more than 30 files from one client. It lists what it left out.</li>
 <li>Old German handwriting (<bdi lang="de">Kurrent</bdi>, <bdi lang="de">Sütterlin</bdi>) should be read by a person.</li>
 <li>It signs nothing, sends nothing and files nothing.</li></ul>
 <h2>What it covers</h2>
 <p>In German cases three routes: Art. 116(2) of the Basic Law, § 15 and § 5 of the Nationality Act (StAG). Declarations under § 5 must arrive by 19 August 2031. </p>
-<p>In Polish cases four: confirmation, restoration, a grant by the President, and recognition. The rules for Lithuania and Latvia are not in Juri yet.</p>
-<p>Juri reads Hebrew, English and German, and its screens are in Hebrew or English.</p>
+<p>In Polish cases four: confirmation, restoration, a grant by the President, and recognition.</p>
+<p>In Lithuanian cases three: restoration, the simplified grant for people of Lithuanian origin, and the return of a citizenship that was lost. Juri does not take Latvian cases yet.</p>
+<p>Juri’s screens and its drafts to clients are in Hebrew or English.</p>
 <h2>What a pilot needs</h2>
 <p>A Gmail mailbox, a lawyer who confirms the routes, and a few small cases that you approve.</p>
 </article>
