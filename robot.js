@@ -6,8 +6,8 @@
   const calm = document.documentElement.classList.contains('calm') || !document.documentElement.classList.contains('live');
   const A = 92, B = 100, K = 1.22, TIP = [55.5 * K, -41.3 * K], HOLD = 165, SIDE = { l: [100, 336, -1], r: [300, 336, 1] }, deg = 180 / Math.PI;
   /* what can move: where it rests, how stiff it is, how much it is slowed */
-  const PARTS = { y: [0, 150, 17], tilt: [0, 120, 13], nod: [0, 160, 15], gx: [0, 260, 30], gy: [0, 260, 30], brow: [0, 200, 20], worry: [0, 160, 24], lid: [0, 900, 60], smile: [1, 120, 20], dot: [0, 210, 9],
-    lx: [62, 110, 17], ly: [486, 110, 17], lh: [0, 120, 16], lw: [1, 130, 22], rx: [226, 130, 19], ry: [470, 130, 19], rh: [0, 120, 16], rw: [-1, 130, 22] };
+  const PARTS = { y: [0, 150, 20], tilt: [0, 120, 13], nod: [0, 160, 15], gx: [0, 260, 30], gy: [0, 260, 30], brow: [0, 200, 20], worry: [0, 160, 24], lid: [0, 900, 60], smile: [1, 120, 20], dot: [0, 210, 9],
+    lx: [80, 110, 17], ly: [524, 110, 17], lh: [0, 120, 16], lw: [1, 130, 22], rx: [226, 130, 19], ry: [470, 130, 19], rh: [0, 120, 16], rw: [-1, 130, 22] };
   const mind = new Set();
   let running = false, last = 0;
   const wait = (ms) => new Promise((done) => { setTimeout(done, calm ? 0 : ms); });
@@ -116,7 +116,8 @@
   };
   const bots = [];
   const tick = (time) => {
-    const dt = Math.min(0.034, (time - last) / 1000 || 0.016);
+    /* a late frame can carry a time from before start(): a step back would throw the springs */
+    const dt = Math.min(0.034, Math.max(0.004, (time - last) / 1000));
     last = time;
     let more = false;
     mind.forEach((b) => { if (!b.seen) return; if (b.frame(dt, time)) more = true; else mind.delete(b); });

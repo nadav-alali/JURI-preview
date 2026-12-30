@@ -35,7 +35,7 @@
   };
 
   /* Juri, the robot (robot.js). DOWN is below the edge it looks over; REST is how it stands when it has nothing to do. */
-  const robot = (q) => (live && window.Juri ? window.Juri(one(q)) : null), DOWN = { y: 560 }, REST = { y: 0, lx: 62, ly: 486, lh: 0, rx: 226, ry: 470, rh: 0, brow: 0, worry: 0, smile: 1, tilt: 0, gx: 0, gy: 0 };
+  const robot = (q) => (live && window.Juri ? window.Juri(one(q)) : null), DOWN = { y: 560 }, REST = { y: 0, lx: 80, ly: 524, lh: 0, rx: 226, ry: 470, rh: 0, brow: 0, worry: 0, smile: 1, tilt: 0, gx: 0, gy: 0 };
   const middle = (el) => { const r = el.getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2]; };
   const blank = (inks) => inks.forEach((i) => { i.style.strokeDashoffset = 1.01; });
 
@@ -111,7 +111,7 @@
     const me = ++act, gone = () => me !== act;
     hero.stop();
     sign = null;
-    halves[1].style.overflow = '';
+    halves[1].style.clipPath = '';
     if (stands >= 0) { hero.to(DOWN); await wait(280); if (gone()) return; }
     story.classList.remove('signed');
     blank(inks);
@@ -134,7 +134,7 @@
       await wait(200);
       for (let k = 0; k < 5 && !gone() && !calm; k++) { hero.to(k % 2 ? { lx: 40, ly: 420, rx: 372, ry: 210, tilt: 5 } : { lx: 14, ly: 206, rx: 300, ry: 440, tilt: -5 }); await wait(300); }
       if (gone()) return;
-      hero.to({ ...REST, gx: hero.goal.gx, gy: hero.goal.gy, lx: o < 0 ? 6 : 62, ly: o < 0 ? 232 : 486, lh: o < 0 ? -20 : 0 });
+      hero.to({ ...REST, gx: hero.goal.gx, gy: hero.goal.gy, lx: o < 0 ? 6 : 80, ly: o < 0 ? 232 : 524, lh: o < 0 ? -20 : 0 });
       for (const g of gaps) { if (g.hidden || calm) continue; if (gone()) return; hero.look(...middle(g), true).to({ brow: 1 }); await wait(560); }
       if (!gone()) hero.ahead().to({ ...REST, brow: 0 });
     } else {
@@ -145,8 +145,8 @@
         await wait(240);
         if (gone()) return;
         halves[1].style.zIndex = 35;
-        halves[1].style.overflow = 'visible';
-        if (!calm) halves[1].animate([{ clipPath: 'inset(0 0 33% 0)' }, { clipPath: 'inset(0 0 -40% 0)' }], { duration: 320, easing: 'ease-out' });
+        halves[1].style.clipPath = 'inset(-60% -60% -40%)';
+        if (!calm) halves[1].animate([{ clipPath: 'inset(-60% -60% 33%)' }, { clipPath: 'inset(-60% -60% -40%)' }], { duration: 320, easing: 'ease-out' });
         hero.to({ lx: spots[2].reach, ly: 432 }).look(...middle(one('.sig')), true);
         for (const [k, i] of inks.entries()) { await hero.write(i, [1150, 70, 380][k]); if (gone()) return; }
         story.classList.add('signed');
@@ -154,10 +154,10 @@
         await wait(calm ? 0 : 260);
         if (gone()) return;
         /* The arms go back behind the file, so that nothing lies on what was signed. */
-        if (!calm) await halves[1].animate([{ clipPath: 'inset(0 0 -40% 0)' }, { clipPath: 'inset(0 0 33% 0)' }], { duration: 260, easing: 'ease-in' }).finished;
+        if (!calm) await halves[1].animate([{ clipPath: 'inset(-60% -60% -40%)' }, { clipPath: 'inset(-60% -60% 33%)' }], { duration: 260, easing: 'ease-in' }).finished;
         if (gone()) return;
         halves[1].style.zIndex = -1;
-        halves[1].style.overflow = '';
+        halves[1].style.clipPath = '';
         await wait(650);
         if (gone()) return;
         hero.to({ ...REST }).look(...middle(one('.lines i')), true);
@@ -268,14 +268,14 @@
     chores.forEach((li) => li.classList.add('todo'));
     /* On an English phone it sits on the edge of its desk, where the papers lie until it takes them. */
     if (!on && innerWidth <= 900 && !rtl) { clerk.to({ ...REST, ...DOWN }); return; }
-    if (!on) { clerk.to({ ...REST, worry: 1, smile: -1, ly: 456, rx: 300, ry: 462 }).look(...middle(mine), true); return; }
-    clerk.ahead().to({ ...REST, brow: 1, smile: 1.4, ly: 456 });
+    if (!on) { clerk.to({ ...REST, worry: 1, smile: -1, lx: 62, ly: 446, lh: -64, rx: 300, ry: 462 }).look(...middle(mine), true); return; }
+    clerk.ahead().to({ ...REST, brow: 1, smile: 1.4, lx: 62, ly: 446, lh: -64 });
     await wait(300);
     for (let k = 0; k < pages.length; k++) { if (gone()) return; at(k, 'in'); await wait(70); }
     for (let k = 0; k < pages.length; k++) {
       if (gone()) return;
       at(k, 'on');
-      clerk.to({ lx: 116, ly: 462, gx: -0.25, gy: 1, brow: 0, tilt: k % 2 ? 2 : -3 });
+      clerk.to({ lx: 104, ly: 452, lh: -58, gx: -0.25, gy: 1, brow: 0, tilt: k % 2 ? 2 : -3 });
       await wait(120);
       if (gone()) return;
       await clerk.write(ink[k], 260);
@@ -285,7 +285,7 @@
       clerk.to({ lx: 56 });
       if (!calm) await wait(40);
     }
-    if (!gone()) { clerk.ahead().to({ ...REST, ly: 456, rx: 318, ry: 440, smile: 1.6 }).hop(); await wait(900); if (!gone()) clerk.to({ smile: 1 }); }
+    if (!gone()) { clerk.ahead().to({ ...REST, lx: 62, ly: 446, lh: -64, rx: 318, ry: 440, smile: 1.6 }).hop(); await wait(900); if (!gone()) clerk.to({ smile: 1 }); }
   };
   let chosen = false;
   one('.switch', split).hidden = false;
@@ -333,7 +333,7 @@
   const cover2 = async (on) => {
     if (!shy) return;
     shy.shut = Number(!on);
-    if (on) { shy.to({ lx: 24, ly: 470, rx: 376, ry: 470, lid: 0, brow: 1, smile: 1.5, nod: 0 }); await wait(500); if (shy.shut) return; shy.look(...middle(slip)).to({ brow: 0, smile: 1 }); }
+    if (on) { shy.to({ lx: 80, ly: 524, rx: 320, ry: 524, lid: 0, brow: 1, smile: 1.5, nod: 0 }); await wait(500); if (shy.shut) return; shy.look(...middle(slip)).to({ brow: 0, smile: 1 }); }
     else shy.ahead().to({ lx: 122, ly: 226, rx: 278, ry: 226, lid: 1, brow: 0.5, smile: 0.2, nod: 5 });
   };
   const mask = (on) => { cover2(on); slip.style.minHeight = `${slip.offsetHeight}px`; letter.dataset.step = Number(on); hide.textContent = says2[Number(on)]; };
