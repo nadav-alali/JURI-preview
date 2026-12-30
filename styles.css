@@ -212,7 +212,7 @@ figcaption{font-size:16px;color:var(--soft);margin-bottom:6px}
 .ask{min-height:226px}
 .ask h3{font-size:clamp(22px,2vw,29px);line-height:1.2}.ask h3:focus{outline:0}
 .ask .q p{margin-top:8px;max-width:32em}.ans{display:flex;flex-wrap:wrap;gap:12px;margin-top:18px}
-.had{font-size:16px;color:var(--soft);min-height:1.5em;margin-bottom:6px}
+.had{font-size:16px;color:var(--soft);min-height:1.5em;margin-bottom:18px;text-wrap:pretty}
 .routes{grid-column:2;grid-row:2/4;display:grid;grid-template-rows:1fr 1fr;gap:16px}
 .route{background:#fff;padding:clamp(20px,2.2vw,32px);border-radius:8px;display:flex;flex-direction:column;transition:background-color .4s,color .3s}
 .route h3{font-size:clamp(32px,3.5vw,50px);line-height:1.05;width:fit-content;background:linear-gradient(currentColor,currentColor) no-repeat 0 56%/0 4px;transition:background-size .45s .1s}[dir=rtl] .route h3{background-position-x:100%}

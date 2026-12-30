@@ -23,7 +23,7 @@
 .live .panel:nth-of-type(1){z-index:1}.live .panel:nth-of-type(2){z-index:2}.live .panel:nth-of-type(3){z-index:3}.live .panel:nth-of-type(4){z-index:4}.live .panel:nth-of-type(5){z-index:5}.live .panel:nth-of-type(6){z-index:6}
 .live .pin{position:sticky;top:var(--top,var(--bar));transform-origin:50% 40%}
 .live .panel+.panel .pin{border-radius:32px 32px 0 0}
-.live .pin::after{content:"";position:absolute;inset:0;z-index:60;background:var(--deep);opacity:calc(var(--q,0)*.62);pointer-events:none}
+.live .pin::after{content:"";position:absolute;inset:0;z-index:60;background:var(--deep);opacity:calc(var(--q,0)*.3);pointer-events:none}
 .live .pin{scale:calc(1 - var(--q,0)*.06)}
 .live .panel:last-child .pin::after{content:none}
 
@@ -113,7 +113,10 @@ html:not(.live) .beat+.beat{margin-top:80px}html:not(.live) .story .pin{height:a
   .home .btn.go,.home .btn.line{min-height:54px;font-size:19px;padding:10px 24px}
 
   /* one screen over the other: it slides over a darker one, which keeps its size */
-  .live .pin{scale:none}.live .pin::after{opacity:calc(var(--q,0)*.45)}
+  .live .pin{scale:none}.live .pin::after{opacity:calc(var(--q,0)*.16)}
+  /* the papers fall out from under the buttons, never across the words */
+  .live .story[data-beat="0"]:not(.fell) .heap{animation:under 2.7s}@keyframes under{from,to{clip-path:inset(var(--under,300px) 0 0)}}
+  .js .rest.go path{transition-duration:1.7s}
   .live .panel:not(:last-child) .pin{box-shadow:0 110px 0 var(--bg)}
   .live .panel+.panel .pin{border-radius:24px 24px 0 0}.live .panel+.panel:not(:last-child) .pin{box-shadow:0 110px 0 var(--bg),0 -10px 34px rgb(8 16 32/.3)}
   .story .pin{--bg:var(--ground)}.split .pin,.pin.science{--bg:var(--pale)}.gaps .pin{--bg:var(--bright)}.names .pin{--bg:var(--deep)}

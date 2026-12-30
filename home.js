@@ -61,6 +61,7 @@
       if (n < spare) return { s, turn, gone: true, late: n / spare, pile: [0, drop, 1, turn], grid: [0, drop + h * 1.5, 1, turn], stack: [0, drop + h * 1.5, 1, turn] };
       return { s, turn, late: ((i * 7) % free.length) / free.length, pile: [0, drop, 1, turn], grid: [gx - x, gy - y, small2, 0], stack: [cx + odd * 12 + (rtl ? -6 : 6) - x, cy + odd * 8 - y, full, odd * 3.4] };
     });
+    heap.style.setProperty('--under', `${under[0]}px`);
     gaps.forEach((g, i) => { g.hidden = i >= EMPTY.length; if (g.hidden) return; const [x, y] = cell(EMPTY[i]), w = wide * 0.74, h = high * 0.84; g.style.cssText = `width:${w}px;height:${h}px;left:${x - w / 2}px;top:${y - h / 2}px`; });
     file = [cx - fw / 2, cy - fh / 2];
     [back, lid].forEach((b) => { b.style.width = `${fw}px`; b.style.height = `${fh}px`; });
@@ -115,6 +116,7 @@
     read();
     draw(now);
     story.classList.add('set');
+    if (!story.matches('.fell')) wait(2800).then(() => story.classList.add('fell'));
   };
   if (live) {
     size();
@@ -212,6 +214,6 @@
     if (innerWidth <= 900) { team.classList.add('soon'); onView(team, () => team.classList.remove('soon'), 0.25); }
     const brain = one('.rest');
     brain.classList.add('wait');
-    onView(brain, () => { brain.classList.remove('wait'); brain.classList.add('go'); }, 0.3);
+    onView(brain, () => { brain.classList.remove('wait'); brain.classList.add('go'); }, innerWidth <= 900 ? 0.02 : 0.3);
   }
 })();
