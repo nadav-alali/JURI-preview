@@ -34,26 +34,39 @@
     seen.observe(el);
   };
 
+  /* Juri, the robot (robot.js). DOWN is below the edge it looks over; REST is how it stands when it has nothing to do. */
+  const robot = (q) => (live && window.Juri ? window.Juri(one(q)) : null), DOWN = { y: 560 }, REST = { y: 0, lx: 62, ly: 486, lh: 0, rx: 226, ry: 470, rh: 0, brow: 0, worry: 0, smile: 1, tilt: 0, gx: 0, gy: 0 };
+  const middle = (el) => { const r = el.getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2]; };
+  const blank = (inks) => inks.forEach((i) => { i.style.strokeDashoffset = 1.01; });
+
   /* ---------------------------------------------------------------- The pile, the order, the file */
   const story = one('.story'), stage = one('.pin', story), heap = one('.heap'), sheets = all('.sheet'), gaps = all('.gap'), back = one('.back'), lid = one('.lid'), cover = one('.lid > div');
-  let place = [], file = null, view = innerHeight, bar = 72;
+  const hero = robot('.heap .juri'), halves = all('.heap .bot'), inks = all('.lid .ink');
+  let place = [], file = null, view = innerHeight, bar = 72, spots = [], act = 0, stands = -1, sign = null;
   const measure = () => {
     /* A phone shows ten papers in larger rows; the others slip away under the edge. */
     const small = innerWidth <= 900, COLS = small ? 4 : 5, EMPTY = small ? [5, 10] : [6, 12, 18], kept = small ? sheets.slice(-10) : sheets, cells = kept.length + EMPTY.length;
-    const W = heap.clientWidth, H = heap.clientHeight, side = parseFloat(getComputedStyle(one('.beats')).paddingLeft);
+    const W = heap.clientWidth, H = heap.clientHeight, words = one('.beats').offsetTop, side = parseFloat(getComputedStyle(one('.beats')).paddingLeft);
     let x0, x1, y0, y1;
     const seen = Math.min(H, Math.max(view - bar, 460)), under = all('.beat').map((b) => b.offsetTop + b.offsetHeight);
-    if (small) [x0, x1, y0, y1] = [side, W - side, under[1] + 22, seen - 18];
+    /* Where the robot stands on each step, and how large: behind the pile, under the words, behind the finished file. */
+    const s0 = small ? Math.min(0.62, Math.max(0.3, (seen - under[0]) / 720)) : Math.min(1.4, Math.max(0.6, Math.min(W * 0.27, H * 0.52) / 400));
+    const s1 = small ? (seen - under[1] > 230 ? Math.min(0.42, (seen - under[1]) / 800) : 0) : Math.min(s0, (H - words - under[1] - 10) / 345);
+    if (small) [x0, x1, y0, y1] = [side, W - side, under[1] + 22, seen - 18 - 205 * s1];
     else [x0, x1, y0, y1] = rtl ? [side, W * 0.46, 34, H - 34] : [W * 0.54, W - side, 34, H - 34];
     const rows = Math.ceil(cells / COLS), wide = (x1 - x0) / COLS, high = Math.min((y1 - y0) / rows, wide * 1.46), top = (y0 + y1 - high * rows) / 2;
     const cell = (n) => { const c = n % COLS; return [x0 + (rtl ? COLS - c - 0.5 : c + 0.5) * wide, top + (Math.floor(n / COLS) + 0.5) * high]; };
-    const f0 = small ? under[2] + 14 : y0, fh = Math.min((y1 - f0) * 0.96, (x1 - x0) * 0.86 * 1.34), fw = fh / 1.34, cx = (x0 + x1) / 2, cy = (f0 + y1) / 2;
+    const f0 = small ? under[2] + 14 : y0, f1 = small ? seen - 18 : y1, s2 = small ? Math.min(0.6, Math.max(0.26, (f1 - f0) / 720)) : Math.min(s0, (f1 - f0) / 740), above = (small ? (f1 - f0 < 200 ? 290 : 326) : 330) * s2;
+    const fh = f1 - f0 - above, fw = Math.min((x1 - x0) * 0.86, fh * (small ? 1.56 : 0.98)), cx = (x0 + x1) / 2, cy = f1 - fh / 2;
+    spots = [{ x: small ? W / 2 : rtl ? W * 0.285 : W * 0.715, y: small ? under[0] + 12 : H * 0.07, s: s0 },
+      { x: small ? W / 2 : rtl ? W * 0.46 + 235 * s1 : W * 0.54 - 235 * s1, y: small ? seen - 222 * s1 : H - 345 * s1, s: s1, off: s1 < (small ? 0.2 : 0.38) },
+      { x: cx, y: cy - fh / 2 - above - 10 * s2, s: s2, reach: Math.max(26, 210 - fw / 2 / s2) }];
     const free = Array.from({ length: cells }, (_, n) => n).filter((n) => !EMPTY.includes(n));
     const tops = sheets.map((s) => s.offsetTop), high0 = Math.min(...tops), low0 = Math.max(...tops);
     place = sheets.map((s, n) => {
       const spare = sheets.length - kept.length, i = Math.max(0, n - spare), w = s.offsetWidth, h = s.offsetHeight, x = s.offsetLeft, y = s.offsetTop, turn = parseFloat(getComputedStyle(s).rotate) || 0, [gx, gy] = cell(free[(i * 7) % free.length]);
       /* On a phone the pile fills the room under the buttons, whatever its height, and never reaches the words. */
-      const lean = Math.abs(turn) * Math.PI / 180, half = (h * Math.cos(lean) + w * Math.sin(lean)) / 2, share = (y - high0) / (low0 - high0 || 1), start = under[0] + 16 + half;
+      const lean = Math.abs(turn) * Math.PI / 180, half = (h * Math.cos(lean) + w * Math.sin(lean)) / 2, share = (y - high0) / (low0 - high0 || 1), start = under[0] + 16 + half + 226 * s0;
       const drop = small ? start + share * Math.max(0, H + 14 - start) - y : 0;
       const small2 = Math.min(wide * 0.84 / w, high * 0.88 / h), full = Math.min(fw * 0.9 / w, fh * 0.92 / h), odd = ((i * 37) % 11) / 11 - 0.5;
       s.style.setProperty('--tick', 1 / small2 * (small ? 0.72 : 1));
@@ -66,6 +79,7 @@
     file = [cx - fw / 2, cy - fh / 2];
     [back, lid].forEach((b) => { b.style.width = `${fw}px`; b.style.height = `${fh}px`; });
     lid.style.setProperty('--fw', `${fw}px`);
+    lid.classList.toggle('tight', fh < 118);
   };
   const draw = (p) => {
     place.forEach(({ s, late, pile, grid, stack, gone }) => {
@@ -83,7 +97,75 @@
     lid.style.transform = `translate(${file[0]}px,${file[1]}px)`;
     cover.style.transform = calm ? 'none' : `rotateY(${(rtl ? 1 : -1) * (1 - shut) * 88}deg)`;
     story.classList.toggle('tidy', p > 0.36 && p < 0.57);
-    story.dataset.beat = p < 0.16 ? 0 : p < 0.62 ? 1 : 2;
+    const beat = p < 0.16 ? 0 : p < 0.62 ? 1 : 2;
+    if (story.dataset.beat !== String(beat)) { story.dataset.beat = beat; if (stands >= 0) scene(beat); }
+    if (sign && p > 0.92) { const go = sign; sign = null; go(); } else if (p > 0.62 && p < 0.86 && story.matches('.signed')) { story.classList.remove('signed'); scene(2); }
+  };
+  const stand = (n) => {
+    const { x, y, s } = spots[n];
+    halves.forEach((b) => { b.style.cssText = `--bx:${x.toFixed(1)}px;--by:${y.toFixed(1)}px;--bw:${(520 * s).toFixed(1)}px;z-index:${n === 2 ? -1 : 9}`; });
+  };
+  /* The robot ducks, comes up at its next place, and does what the words beside it say. */
+  const scene = async (n) => {
+    if (!hero) return;
+    const me = ++act, gone = () => me !== act;
+    hero.stop();
+    sign = null;
+    halves[1].style.overflow = '';
+    if (stands >= 0) { hero.to(DOWN); await wait(280); if (gone()) return; }
+    story.classList.remove('signed');
+    blank(inks);
+    stands = n;
+    stand(n);
+    hero.to({ ...REST, ...DOWN }, true);
+    if (spots[n].off) return;
+    if (calm) halves.forEach((b) => b.animate([{ opacity: 0 }, { opacity: 1 }], 600));
+    hero.ahead().to({ y: 0, brow: 0.8 });
+    if (n === 0) {
+      /* It comes up through the pile: the papers around it jump. */
+      if (!calm) sheets.forEach((s, i) => { const [x] = middle(s), [bx] = middle(halves[0]); if (Math.abs(x - bx) < halves[0].clientWidth * 0.55) s.firstElementChild.animate([{ translate: '0 0', rotate: '0deg' }, { translate: `0 ${-14 - (i % 4) * 7}px`, rotate: `${i % 2 ? 4 : -4}deg`, offset: 0.35 }, { translate: '0 0', rotate: '0deg' }], { duration: 620, delay: 60, easing: 'cubic-bezier(.2,.8,.3,1)' }); });
+      await wait(520);
+      if (!gone() && !calm) await hero.wave(3);
+      if (!gone()) hero.to({ ...REST });
+    } else if (n === 1) {
+      /* Both arms send the papers to their places, then the eyes stop at what is missing. */
+      const o = rtl || innerWidth <= 900 ? -1 : 1;
+      hero.look(...middle(heap), true).to({ gy: -0.7 });
+      await wait(200);
+      for (let k = 0; k < 5 && !gone() && !calm; k++) { hero.to(k % 2 ? { lx: 40, ly: 420, rx: 372, ry: 210, tilt: 5 } : { lx: 14, ly: 206, rx: 300, ry: 440, tilt: -5 }); await wait(300); }
+      if (gone()) return;
+      hero.to({ ...REST, gx: hero.goal.gx, gy: hero.goal.gy, lx: o < 0 ? 6 : 62, ly: o < 0 ? 232 : 486, lh: o < 0 ? -20 : 0 });
+      for (const g of gaps) { if (g.hidden || calm) continue; if (gone()) return; hero.look(...middle(g), true).to({ brow: 1 }); await wait(560); }
+      if (!gone()) hero.ahead().to({ ...REST, brow: 0 });
+    } else {
+      hero.to({ gy: 0.8, brow: 0 });
+      const go = async () => {
+        /* The arms come over the edge of the file, and Juri signs what it has prepared. The line of the decision stays empty. */
+        if (!calm) hero.to({ lx: 30, ly: 262, rx: 356, ry: 262 });
+        await wait(240);
+        if (gone()) return;
+        halves[1].style.zIndex = 35;
+        halves[1].style.overflow = 'visible';
+        if (!calm) halves[1].animate([{ clipPath: 'inset(0 0 33% 0)' }, { clipPath: 'inset(0 0 -40% 0)' }], { duration: 320, easing: 'ease-out' });
+        hero.to({ lx: spots[2].reach, ly: 432 }).look(...middle(one('.sig')), true);
+        for (const [k, i] of inks.entries()) { await hero.write(i, [1150, 70, 380][k]); if (gone()) return; }
+        story.classList.add('signed');
+        hero.ahead().to({ lx: 6, ly: 226, rx: 388, ry: 236, smile: 1.6 }).hop();
+        await wait(calm ? 0 : 260);
+        if (gone()) return;
+        /* The arms go back behind the file, so that nothing lies on what was signed. */
+        if (!calm) await halves[1].animate([{ clipPath: 'inset(0 0 -40% 0)' }, { clipPath: 'inset(0 0 33% 0)' }], { duration: 260, easing: 'ease-in' }).finished;
+        if (gone()) return;
+        halves[1].style.zIndex = -1;
+        halves[1].style.overflow = '';
+        await wait(650);
+        if (gone()) return;
+        hero.to({ ...REST }).look(...middle(one('.lines i')), true);
+        await wait(1000);
+        if (!gone()) hero.ahead();
+      };
+      if (now > 0.92) { await wait(420); if (!gone()) go(); } else sign = go;
+    }
   };
 
   /* ---------------------------------------------------------------- One screen over the other */
@@ -116,11 +198,14 @@
     read();
     draw(now);
     story.classList.add('set');
+    stand(Math.max(0, stands));
     if (!story.matches('.fell')) wait(2800).then(() => story.classList.add('fell'));
   };
   if (live) {
+    hero?.to({ ...REST, ...DOWN }, true);
     size();
     document.fonts.ready.then(size);
+    wait(1900).then(() => { scene(Number(story.dataset.beat)); });
     addEventListener('scroll', move, { passive: true });
     let wide = innerWidth, tall = innerHeight;
     addEventListener('resize', () => { if (innerWidth !== wide || Math.abs(innerHeight - tall) > 120 || innerWidth > 900) { wide = innerWidth; tall = innerHeight; size(); move(); } });
@@ -171,9 +256,40 @@
       li.style.setProperty('--tr', `${[-5, 4, -3, 6, -4][i] * (small ? 0.35 : 1)}deg`);
     });
   };
+  /* The robot at its desk: for every chore a paper comes in, is signed and goes on the finished pile, and the chore gets its tick. */
+  const clerk = robot('.busy'), pages = all('.pg', split), ink = pages.map((p) => one('.ink', p));
+  let shift = 0;
+  const work = async (on) => {
+    if (!clerk) return;
+    const me = ++shift, gone = () => me !== shift, at = (k, c) => { pages[k].setAttribute('class', `pg ${c}`); };
+    clerk.stop();
+    blank(ink);
+    pages.forEach((p, k) => at(k, 'off'));
+    chores.forEach((li) => li.classList.add('todo'));
+    /* On an English phone it sits on the edge of its desk, where the papers lie until it takes them. */
+    if (!on && innerWidth <= 900 && !rtl) { clerk.to({ ...REST, ...DOWN }); return; }
+    if (!on) { clerk.to({ ...REST, worry: 1, smile: -1, ly: 456, rx: 300, ry: 462 }).look(...middle(mine), true); return; }
+    clerk.ahead().to({ ...REST, brow: 1, smile: 1.4, ly: 456 });
+    await wait(300);
+    for (let k = 0; k < pages.length; k++) { if (gone()) return; at(k, 'in'); await wait(70); }
+    for (let k = 0; k < pages.length; k++) {
+      if (gone()) return;
+      at(k, 'on');
+      clerk.to({ lx: 116, ly: 462, gx: -0.25, gy: 1, brow: 0, tilt: k % 2 ? 2 : -3 });
+      await wait(120);
+      if (gone()) return;
+      await clerk.write(ink[k], 260);
+      if (gone()) return;
+      at(k, '');
+      chores[k].classList.remove('todo');
+      clerk.to({ lx: 56 });
+      if (!calm) await wait(40);
+    }
+    if (!gone()) { clerk.ahead().to({ ...REST, ly: 456, rx: 318, ry: 440, smile: 1.6 }).hop(); await wait(900); if (!gone()) clerk.to({ smile: 1 }); }
+  };
   let chosen = false;
   one('.switch', split).hidden = false;
-  const give = (w) => { spread(); if (calm && split.dataset.with !== w) chores.forEach((li) => li.animate([{ opacity: 0 }, { opacity: 1 }], 600)); split.dataset.with = w; turns.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.with === w))); };
+  const give = (w) => { spread(); if (calm && split.dataset.with !== w) chores.forEach((li) => li.animate([{ opacity: 0 }, { opacity: 1 }], 600)); split.dataset.with = w; work(w === '1'); turns.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.with === w))); };
   turns.forEach((b) => b.addEventListener('click', () => { chosen = true; give(b.dataset.with); }));
   if (live) {
     give('0');
@@ -192,10 +308,19 @@
   }
 
   /* ---------------------------------------------------------------- What is missing, one line after the other */
-  const list = one('.sheet-list ul');
+  const list = one('.sheet-list ul'), peek = robot('.peek');
   if (live) {
+    peek?.to({ ...REST, ...DOWN }, true);
     list.classList.add('wait');
-    onView(list, async () => { for (const li of list.children) { await wait(innerWidth <= 900 ? 230 : 330); li.classList.add('seen'); } }, innerWidth <= 900 ? 0.4 : 0.55);
+    /* The robot looks over the edge of the list and reads it line by line. */
+    onView(list, async () => {
+      peek?.el.classList.add('up');
+      peek?.to({ y: 0, brow: 0.6 });
+      await wait(260);
+      for (const li of list.children) { await wait(innerWidth <= 900 ? 230 : 330); li.classList.add('seen'); peek?.look(...middle(li), true).to({ brow: li.matches('.miss') ? 1 : 0, smile: li.matches('.miss') ? -0.2 : 1 }); }
+      await wait(700);
+      peek?.ahead().to({ smile: 1.5, brow: 0 }).hop();
+    }, innerWidth <= 900 ? 0.4 : 0.55);
   }
 
   /* ---------------------------------------------------------------- The names */
@@ -203,7 +328,15 @@
   /* The covered letter is shorter: its paper keeps the height, so that the button stays under the finger. */
   const slip = one('.slip', letter);
   addEventListener('resize', () => { slip.style.minHeight = ''; });
-  const mask = (on) => { slip.style.minHeight = `${slip.offsetHeight}px`; letter.dataset.step = Number(on); hide.textContent = says2[Number(on)]; };
+  /* As long as the names are on the paper, the robot keeps its hands over its eyes. */
+  const shy = robot('.shy');
+  const cover2 = async (on) => {
+    if (!shy) return;
+    shy.shut = Number(!on);
+    if (on) { shy.to({ lx: 24, ly: 470, rx: 376, ry: 470, lid: 0, brow: 1, smile: 1.5, nod: 0 }); await wait(500); if (shy.shut) return; shy.look(...middle(slip)).to({ brow: 0, smile: 1 }); }
+    else shy.ahead().to({ lx: 122, ly: 226, rx: 278, ry: 226, lid: 1, brow: 0.5, smile: 0.2, nod: 5 });
+  };
+  const mask = (on) => { cover2(on); slip.style.minHeight = `${slip.offsetHeight}px`; letter.dataset.step = Number(on); hide.textContent = says2[Number(on)]; };
   hide.hidden = false;
   hide.addEventListener('click', () => { letter.dataset.used = '1'; mask(letter.dataset.step === '0'); });
   if (live) {
@@ -212,8 +345,16 @@
     /* The people arrive one after the other where they stand one under the other. */
     const team = one('.science ul');
     if (innerWidth <= 900) { team.classList.add('soon'); onView(team, () => team.classList.remove('soon'), 0.25); }
-    const brain = one('.rest');
+    const brain = one('.rest'), bye = robot('.bye');
+    bye?.to({ ...REST, ...DOWN }, true);
     brain.classList.add('wait');
     onView(brain, () => { brain.classList.remove('wait'); brain.classList.add('go'); }, innerWidth <= 900 ? 0.02 : 0.3);
+    if (bye) onView(bye.el, async () => { bye.to({ y: 0, brow: 0.8 }); await wait(500); if (!calm) await bye.wave(4); }, 0.45);
+    /* A button under the pointer cheers the robot beside it; a pressed robot greets. */
+    const all6 = [hero, clerk, peek, shy, bye].filter(Boolean);
+    if (!calm) {
+      all('.panel .btn.go').forEach((b) => b.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') all6.find((r) => r.el.closest('.panel') === b.closest('.panel') && r.up)?.hop(); }));
+      all6.forEach((r) => r.el.addEventListener('click', (e) => { if (e.target.closest('.he,.bo')) r.hop(); }));
+    }
   }
 })();
