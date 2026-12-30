@@ -91,7 +91,7 @@ html:not(.live) .beat+.beat{margin-top:80px}html:not(.live) .story .pin{height:a
 
 /* 4. the names */
 .names .pin{background:var(--deep);color:#fff}
-.names .two p{color:#dbe6f7}
+.names .two p{color:#dbe6f7}.names .two .today{margin-top:16px}.today a{color:#fff;text-underline-offset:.2em;white-space:nowrap}
 .veil.solo{display:grid;grid-template-columns:minmax(0,1fr);gap:22px;margin:0;justify-items:start}.solo .near{display:block}.solo .slip{rotate:-1.2deg;border-radius:4px;padding:clamp(24px,3vw,46px);font-size:clamp(18px,1.6vw,23px);line-height:2;box-shadow:0 30px 70px rgb(0 0 0/.4)}[dir=rtl] .solo .slip{rotate:1.2deg}.names .slip p{color:var(--ink);max-width:none;font-size:inherit}
 .solo .near .in .pv:nth-of-type(n) :is(b,i){transition-duration:.35s}
 
@@ -126,7 +126,7 @@ html:not(.live) .beat+.beat{margin-top:80px}html:not(.live) .story .pin{height:a
 @media (max-width:900px){
   .home :is(h1,h2){font-size:clamp(34px,min(10.6vw,7svh),64px);line-height:1.06}
   .two,.split .two{grid-template-columns:minmax(0,1fr)}.two{gap:16px;padding-block:32px 36px}.two p{max-width:34em}
-  :is(.gaps,.names) .two>div:first-child,.science .lead{display:contents}.two>div:first-child>.do,.pin .lead .do{order:3;margin-top:4px}.two h2+p,.pin .lead h2+p{margin-top:0}
+  :is(.gaps,.names) .two>div:first-child,.science .lead{display:contents}.two>div:first-child>.do,.pin .lead .do{order:3;margin-top:4px}.two h2+p,.pin .lead h2+p,.names .two .today{margin-top:0}
   .home .two h2,.pin.science h2,.home .split h2{font-size:clamp(31px,min(9.4vw,6svh),56px);line-height:1.08;max-width:none}
   .home .btn.go,.home .btn.line{min-height:54px;font-size:19px;padding:10px 24px}
 
