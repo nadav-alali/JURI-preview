@@ -319,3 +319,4 @@ html:has(.form[open]){overflow:hidden}
 @media (forced-colors:active){.chip[aria-pressed=true],.slot[aria-pressed=true]{outline:3px solid Highlight}.slot,.route,.btn{border:1px solid}}
 @media print{body,.hero,.what,.end,.foot,.problem,.decide{background:#fff;color:#000}.brain,.chips,.rest,.ans,.copy,.lang,.top nav,.top .btn,.desk{display:none!important}.top{position:static;box-shadow:none}.hero,.what,.how,.decide{display:block;min-height:0;padding-block:16px}.js .read{visibility:visible;grid-area:auto}.btn.go{color:#000;background:none;border:1px solid}}
 .defs{position:absolute}
+@media screen and (max-width:350px){.top .btn.go,html .home .top .btn.go{padding-inline:8px;white-space:nowrap;font-size:15.5px}.top a.lang:not(.btn){font-size:15.5px}.top a.name:not(.btn){flex:none}}
