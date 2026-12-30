@@ -6,7 +6,10 @@
 
   const all = (q, el = document) => [...el.querySelectorAll(q)];
   const one = (q, el = document) => el.querySelector(q);
-  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  /* ?motion: this visitor's device asks for less motion, and the visitor pressed "Play the animations". Nothing is stored; the links carry it on. */
+  const full = /[?&]motion\b/.test(location.search), still = matchMedia('(prefers-reduced-motion: reduce)').matches && !full;
+  document.documentElement.classList.toggle('full', full);
+  if (full) all('a[href]').forEach((a) => { if (a.host === location.host && /(\/|\.html)$/.test(a.pathname)) a.search = '?motion'; });
   const press = (list, on) => list.forEach((b) => b.setAttribute('aria-pressed', String(b === on)));
   const wait = (ms) => new Promise((done) => { setTimeout(done, still ? 0 : ms); });
   const onView = (el, run, threshold = 0.35) => {
@@ -17,11 +20,13 @@
   };
   document.documentElement.classList.add('js');
 
-  /* ---------------------------------------------------------------- The logo: the dot hops once for each visit of the pointer, and always finishes */
+  /* ---------------------------------------------------------------- The logo: the dot hops once for each visit of the pointer or press, once by itself where nothing can hover, and always finishes */
   const logo = one('.top .name');
   if (logo && !still) {
     const hop = () => logo.classList.add('hop');
     logo.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') hop(); });
+    logo.addEventListener('click', hop);
+    if (matchMedia('(hover: none)').matches) setTimeout(hop, 1600);
     logo.addEventListener('focus', () => { if (logo.matches(':focus-visible')) hop(); });
     logo.addEventListener('animationend', (e) => { if (e.animationName === 'dot-x') logo.classList.remove('hop'); });
   }
@@ -175,7 +180,17 @@
       return `${gaps.length} ${b.dataset.missing}`;
     },
   };
-  all('[data-play]').forEach((b) => b.addEventListener('click', () => { b.nextElementSibling.textContent = play[b.dataset.play](b); }));
+  all('[data-play]').forEach((b) => b.addEventListener('click', () => { b.dataset.used = '1'; b.nextElementSibling.textContent = play[b.dataset.play](b); }));
+  /* On a phone each problem shows itself once, when its card is in view. A press plays it again. */
+  if (innerWidth <= 900) {
+    all('[data-play]').forEach((b) => onView(b, async () => {
+      for (let i = 0; i < (b.dataset.play === 'gens' ? 2 : 1); i++) {
+        await wait(600);
+        if (b.dataset.used) return;
+        play[b.dataset.play](b);
+      }
+    }, 0.8));
+  }
 
   /* ---------------------------------------------------------------- The brain: each half is one folded line, and the text is typed along it */
   const box = one('.brain');

@@ -57,6 +57,16 @@
     }));
   }
 
+  /* Where nothing can hover, the drawing of an article moves once when it comes into view. */
+  if (matchMedia('(hover: none)').matches && (!matchMedia('(prefers-reduced-motion: reduce)').matches || document.documentElement.classList.contains('full'))) {
+    const seen = new IntersectionObserver((list) => list.forEach((e) => {
+      if (!e.isIntersecting) return;
+      seen.unobserve(e.target);
+      all('.hot', e.target).forEach((x, i) => x.animate([{ translate: '0 0' }, { translate: '0 -12px', offset: 0.35 }, { translate: '0 3px', offset: 0.7 }, { translate: '0 0' }], { duration: 700, delay: 250 + i * 90, easing: 'cubic-bezier(.3,.7,.4,1)' }));
+    }), { threshold: 0.8 });
+    all('.cards .motif').forEach((m) => seen.observe(m));
+  }
+
   const figure = {
     doors(fig) {
       const doors = all('.doors button', fig), rooms = all('.room', fig);

@@ -23,6 +23,7 @@
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preload" href="fonts/suez-one-latin-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/rubik-latin-400.woff2" as="font" type="font/woff2" crossorigin>
+<script>document.documentElement.classList.add("js")</script>
 <link rel="stylesheet" href="styles.css">
 </head>
 <body class="page">
@@ -40,7 +41,7 @@
 <p>Last updated 29 December 2026.</p>
 <p>We aim for this website to meet the Web Content Accessibility Guidelines (WCAG) 2.2, level AA. Israel’s accessibility regulations ask for level AA too, under Israeli Standard 5568.</p>
 <h2>What we did</h2>
-<ul><li>Every page, with its demos, can be used with a keyboard.</li><li>Without JavaScript the text can still be read. The demos then do not answer.</li><li>What the figures in the blog show is also written in the text beside them.</li><li>Text can be enlarged to 200% without losing content.</li><li>The brain made of text has a description, and the passages it marks are written beside it.</li><li>Movement is off when your device asks for less motion.</li></ul>
+<ul><li>Every page, with its demos, can be used with a keyboard.</li><li>Without JavaScript the text can still be read. The demos then do not answer.</li><li>What the figures in the blog show is also written in the text beside them.</li><li>Text can be enlarged to 200% without losing content.</li><li>The brain made of text has a description, and the passages it marks are written beside it.</li><li>When your device asks for less motion, nothing moves by itself. A button on the home page plays the animations all the same.</li></ul>
 <h2>Tell us about a problem</h2>
 <p>Write to <a href="mailto:dan@danzlotnikov.com"><bdi>dan@danzlotnikov.com</bdi></a>. Tell us which page it was and what did not work.</p>
 </article>
@@ -65,6 +66,6 @@
   <div class="sent" data-when="ok" hidden><h2 tabindex="-1">Thank you</h2><p>We have your details and will write to you.</p></div>
   <div class="sent" data-when="bad" hidden><h2 tabindex="-1">The message was not sent</h2><p>Please send us this message by email: <a href="mailto:dan@danzlotnikov.com"><bdi>dan@danzlotnikov.com</bdi></a></p><p class="letter" dir="auto"></p><p><button type="button" class="btn quiet" data-copy-letter data-done="Copied.">Copy the message</button> <span role="status"></span></p></div>
 </dialog>
-<script src="script.js" defer></script>
+<script src="script.js" defer onerror="document.documentElement.className=''"></script>
 </body>
 </html>
