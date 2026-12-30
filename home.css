@@ -23,7 +23,7 @@
 .live .panel:nth-of-type(1){z-index:1}.live .panel:nth-of-type(2){z-index:2}.live .panel:nth-of-type(3){z-index:3}.live .panel:nth-of-type(4){z-index:4}.live .panel:nth-of-type(5){z-index:5}.live .panel:nth-of-type(6){z-index:6}
 .live .pin{position:sticky;top:var(--top,var(--bar));transform-origin:50% 40%}
 .live .panel+.panel .pin{border-radius:32px 32px 0 0}
-.live .pin::after{content:"";position:absolute;inset:0;z-index:60;background:var(--deep);opacity:calc(var(--q,0)*.3);pointer-events:none}
+.live .pin::after{content:"";position:absolute;inset:0;z-index:-1;background:var(--deep);opacity:calc(var(--q,0)*.3);pointer-events:none}
 .live .pin{scale:calc(1 - var(--q,0)*.06)}
 .live .panel:last-child .pin::after{content:none}
 
