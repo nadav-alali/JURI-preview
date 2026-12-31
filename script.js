@@ -42,7 +42,7 @@
       if (when) one(`[data-when=${when}] h2`, form).focus();
     };
     all('[data-book]').forEach((b) => b.addEventListener('click', (e) => { e.preventDefault(); show(''); form.showModal(); one('input', form).focus(); }));
-    one('[data-close]', form).addEventListener('click', () => form.close());
+    all('[data-close]', form).forEach((b) => b.addEventListener('click', () => form.close()));
     let down = null;
     form.addEventListener('pointerdown', (e) => { down = e.target; });
     form.addEventListener('click', (e) => { if (e.target === form && down === form) form.close(); });
@@ -66,7 +66,7 @@
       all('.letter', form).forEach((p) => { p.textContent = letter; });
       if (!SEND_TO) {
         show('mail');
-        location.href = `mailto:${mail.to}?subject=${encodeURIComponent(mail.subject)}&body=${encodeURIComponent(letter.replace(/\n/g, '\r\n'))}`;
+        location.href = one('[data-again]', form).href = `mailto:${mail.to}?subject=${encodeURIComponent(mail.subject)}&body=${encodeURIComponent(letter.replace(/\n/g, '\r\n'))}`;
         return;
       }
       go.disabled = true;
